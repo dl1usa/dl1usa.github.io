@@ -1,1 +1,463 @@
-\
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Bodies Are Bridges</title>
+<meta name="description" content="Official site for Our Bodies Are Bridges, a film by David Lee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Syne:wght@600;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12132a; --ink2:#1a1b3a; --bone:#efe9dd; --dim:#a3a3bd; --accent:#ff6f91;
+  --display:'Syne',Impact,sans-serif; --title:'Cormorant Garamond','Garamond',Georgia,serif; --body:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:400 1.15rem/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  }
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);
+  mix-blend-mode:difference;color:#fff;font:600 .85rem var(--display);letter-spacing:.04em}
+nav div{display:flex;gap:1.5rem}
+nav a{text-decoration:none}
+
+/* hero: a torch reveals the lookbook in the dark */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;cursor:none;--x:50%;--y:50%}
+.hero .bg,.hero .bg-lit{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero .bg{filter:brightness(.18) saturate(.5)}
+.hero .bg-lit{-webkit-mask-image:radial-gradient(circle 220px at var(--x) var(--y),#000 0,transparent 100%);mask-image:radial-gradient(circle 220px at var(--x) var(--y),#000 0,transparent 100%)}
+/* brighter spotlight */
+.hero .bg-lit{filter:brightness(1.4) saturate(1.1)}
+.hero .bg-lit::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 220px at var(--x) var(--y),rgba(255,244,214,.38),rgba(255,244,214,.15) 55%,transparent 100%);mix-blend-mode:screen}
+.hero h1{position:relative;font:italic 600 clamp(3.2rem,12.5vw,11.5rem)/.95 var(--title);text-align:center;letter-spacing:-.01em;mix-blend-mode:difference;color:#fff;padding:0 1rem;pointer-events:none}
+.hero .tag{position:absolute;bottom:2.2rem;left:0;right:0;text-align:center;font-style:italic;color:var(--bone);padding:0 1rem}
+.hero .hint{position:absolute;top:5rem;right:clamp(1rem,4vw,3rem);font:600 .75rem var(--display);color:var(--dim)}
+.cursor{position:fixed;width:14px;height:14px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+.cursor.big{width:56px;height:56px;background:rgba(255,111,145,.15)}
+@media (hover:none){.hero{cursor:auto}.cursor{display:none}.hero .hint{display:none}}
+
+section{padding:clamp(4rem,10vw,9rem) clamp(1rem,5vw,4rem)}
+h2{font:800 clamp(2rem,6vw,4.5rem)/1 var(--display);letter-spacing:-.02em;margin-bottom:2rem}
+.wrap{max-width:1100px;margin:0 auto}
+
+/* synopsis */
+.syn{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.syn p{max-width:60ch;margin-bottom:1.2rem}
+.syn .logline{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.25;font-style:italic}
+.facts{border-top:1px solid var(--dim);font-size:1rem}
+.facts div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid #2f3156}
+.facts span:first-child{color:var(--dim)}
+@media(max-width:800px){.syn{grid-template-columns:1fr}}
+
+/* lookbook contact sheet */
+#lookbook{background:var(--ink2);padding-left:0;padding-right:0}
+#lookbook .head{padding:0 clamp(1rem,5vw,4rem);display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem}
+.filters{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.filters button{font:600 .85rem var(--display);background:none;color:var(--bone);border:1px solid var(--dim);padding:.45rem 1rem;border-radius:99px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.strip{display:flex;gap:1rem;overflow-x:auto;padding:1.5rem clamp(1rem,5vw,4rem) 2.5rem;cursor:grab;scrollbar-color:var(--accent) transparent;user-select:none}
+.strip.drag{cursor:grabbing}
+.strip{overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{height:14px}
+.strip::-webkit-scrollbar-track{background:#2f3156;border-radius:99px;margin:0 clamp(1rem,5vw,4rem)}
+.strip::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px;border:3px solid #2f3156}
+.stripwrap{position:relative}
+.arr{position:absolute;top:calc(50% - 1.25rem);transform:translateY(-50%);z-index:5;width:3.5rem;height:3.5rem;border-radius:50%;border:0;background:var(--accent);color:var(--ink);font:800 1.5rem/1 var(--display);cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .2s,opacity .2s}
+.arr:hover{transform:translateY(-50%) scale(1.1)}
+.arr:disabled{opacity:0;pointer-events:none}
+.arr.l{left:clamp(.5rem,2vw,1.5rem)}.arr.r{right:clamp(.5rem,2vw,1.5rem)}
+.frame{flex:0 0 auto;height:min(46vh,400px);aspect-ratio:var(--ar,4/5);position:relative;background:#000;border:6px solid #000;outline:1px solid #2f3156;overflow:hidden;
+  transition:filter .12s;filter:grayscale(.85) brightness(.8)}
+.strip:hover .frame{filter:grayscale(1) brightness(.5)}
+.strip.moving .frame{filter:none}
+.strip .frame:hover{filter:none;border-color:var(--accent)}
+.frame img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.frame .no{position:absolute;left:.5rem;bottom:.4rem;font:600 .75rem var(--display);color:var(--accent);text-shadow:0 1px 3px #000}
+.frame.ph{display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));font:800 3rem var(--display);color:rgba(255,255,255,.35)}
+.frame.hide{display:none}
+.bar{margin:0 clamp(1rem,5vw,4rem);height:8px;border-radius:99px;background:#2f3156;cursor:pointer;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px}
+
+/* globe */
+.globe{display:block;width:min(380px,88vw);aspect-ratio:1;margin:0 auto 2.5rem;cursor:grab;touch-action:pan-y}
+.globe:active{cursor:grabbing}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,9,24,.96);z-index:70;display:none;place-items:center;padding:3rem 1rem}
+.lb.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-height:82vh;max-width:92vw;object-fit:contain;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.lb .ph{width:min(70vw,560px);aspect-ratio:4/5;display:grid;place-items:center;font:800 5rem var(--display);background:linear-gradient(135deg,var(--c1),var(--c2))}
+.lb button{position:absolute;background:none;border:0;color:var(--bone);font:600 1rem var(--display);cursor:pointer;padding:1rem}
+.lb .x{top:.5rem;right:.5rem}.lb .pv{left:.5rem;top:50%}.lb .nx{right:.5rem;top:50%}
+.lb .cap{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:var(--dim);font-size:1rem}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.cast div{border-top:3px solid var(--accent);padding-top:.8rem}
+.cast b{display:block;font:800 1.5rem/1.1 var(--display)}
+.cast span{color:var(--dim);font-size:1rem}
+
+/* trailer */
+#trailer{text-align:center;background:var(--ink)}
+.play{display:inline-flex;align-items:center;gap:1rem;font:800 1.2rem var(--display);background:var(--accent);color:var(--ink);border:0;padding:1.2rem 2.2rem;border-radius:99px;cursor:pointer;transition:transform .2s}
+.play:hover{transform:scale(1.05)}
+.vid{position:fixed;inset:0;z-index:70;background:rgba(8,9,24,.97);display:none;place-items:center;padding:1rem}
+.vid.open{display:grid}
+.vid iframe{width:min(94vw,1100px);aspect-ratio:16/9;border:0}
+.vid button{position:absolute;top:.5rem;right:.5rem;background:none;border:0;color:var(--bone);font:600 1rem var(--display);padding:1rem;cursor:pointer}
+
+/* countdown */
+.count{display:flex;flex-wrap:wrap;align-items:flex-start;margin:1.5rem 0 3rem}
+.count div{position:relative;font:600 clamp(3rem,10vw,7.5rem)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--bone);padding-right:clamp(1.8rem,5vw,4rem)}
+.count div::after{content:":";position:absolute;right:clamp(.4rem,1.6vw,1.2rem);top:0;color:var(--accent);-webkit-text-stroke:0}
+.count div:last-child{padding-right:0;color:var(--accent)}
+.urgent{font:600 1rem var(--display);letter-spacing:.14em;color:var(--accent);margin-top:1.5rem}
+.count div:last-child::after{content:none}
+.count small{display:block;margin-top:1rem;font:400 clamp(.75rem,1.4vw,.9rem)/1 var(--display);letter-spacing:.16em;color:var(--dim);-webkit-text-stroke:0}
+.btn{display:inline-block;font:800 1rem var(--display);border:2px solid var(--accent);padding:.9rem 1.8rem;border-radius:99px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--ink)}
+footer{padding:2rem;text-align:center;color:var(--dim);font-size:.95rem}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<nav><a href="#top">YOUR FILM TITLE</a><div><a href="#story">Story</a><a href="#lookbook">Lookbook</a><a href="#trailer">Trailer</a><a href="#cast">Cast</a><a href="#release">Release</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="bg"></div><div class="bg-lit"></div>
+  <h1 id="title">Our Bodies Are Bridges</h1>
+  <p class="hint">Find the light in the Middle World</p>
+  <p class="tag" id="tagline">Between two worlds, there is a door only they can open.</p>
+</header>
+
+<section id="story"><div class="wrap syn">
+  <div>
+    <p class="logline" id="logline">One sentence that tells the audience who, what, and what’s at stake.</p>
+    <p id="synopsis">Replace this with a short synopsis: the world, the main character, the turn that sets the story moving. Two or three short paragraphs is plenty. Leave the ending out.</p>
+  </div>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<section id="lookbook">
+  <div class="head"><div><h2>Lookbook</h2></div></div>
+  <canvas class="globe" id="globe" tabindex="0" role="img" aria-label="Globe of the United States and Korea, joined by the Middle World as a bridge of light. Select a place with the buttons below, or drag or use arrow keys to turn it."></canvas>
+  <div class="filters" id="filters" style="padding:0 clamp(1rem,5vw,4rem)"></div>
+  <div class="stripwrap"><button class="arr l" id="arrL" aria-label="Scroll left">&larr;</button><div class="strip" id="strip" tabindex="0" aria-label="Lookbook images"></div><button class="arr r" id="arrR" aria-label="Scroll right">&rarr;</button></div>
+  <div class="bar"><i id="prog"></i></div>
+</section>
+
+<section id="trailer"><div class="wrap"><h2>Watch the trailer</h2><button class="play" id="playBtn">&#9654; Play trailer</button></div></section>
+
+<section id="cast"><div class="wrap"><h2>Cast and crew</h2><div class="cast" id="cast-list"></div></div></section>
+
+<section id="release"><div class="wrap">
+  <h2 id="relTitle">In cinemas soon</h2>
+  <p class="urgent" id="urgent">The countdown has begun:</p>
+  <div class="count" id="count"></div>
+  <a class="btn" id="notify" href="#">Get release news</a>
+</div></section>
+
+<section id="contact" style="background:var(--ink2)"><div class="wrap">
+  <h2>Contact</h2>
+  <p style="max-width:50ch;color:var(--dim)">For press, festivals, screenings and collaborations contact:</p>
+  <div class="facts" style="max-width:520px;margin-top:1.5rem">
+    <div><span>Email</span><a id="cEmail" href="#"></a></div>
+    <div id="phoneRow"><span>Telephone</span><a id="cPhone" href="#"></a></div>
+  </div>
+</div></section>
+
+<footer id="foot"></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbX">Close</button><button class="pv" id="lbP" aria-label="Previous">&larr;</button><button class="nx" id="lbN" aria-label="Next">&rarr;</button>
+  <div id="lbBody"></div><p class="cap" id="lbCap"></p>
+</div>
+<div class="vid" id="vid" role="dialog" aria-modal="true" aria-label="Trailer"><button id="vidX">Close</button><div id="vidBody"></div></div>
+
+<script>
+/* ============ EDIT EVERYTHING HERE ============ */
+const FILM = {
+  title: "Our Bodies Are Bridges",
+  tagline: "Between two worlds, there is a door only they can open.",   // suggested: replace with your own
+  logline: "In the “Middle World” between Korean heritage and American identity, a man’s act of honor toward a global superstar triggers a metaphysical journey through his imagined past to find a future that belongs to them both.",
+  synopsis: ["K-pop meets Roman Holiday: a story of a global superstar and an ordinary man who find each other in the space between two cultures."],
+  facts: [["Director","David Lee"],["Writer","David Lee"],["Genre","Drama/Romance"],["Runtime","140 minutes"],["Language","English, Korean"]],
+  releaseDate: "2027-09-09T00:00:00",                              // e.g. "2027-03-14T19:00:00" to turn on the countdown
+  releaseLabel: "Coming 9.9.2027",
+  contactEmail: "sky8112026@gmail.com",             // shown in the Contact section; also used by "Get release news"
+  contactPhone: "+1 (909) 276-0129",           // leave "" to hide the telephone line
+  trailerYouTubeId: "",                        // e.g. "dQw4w9WgXcQ"; leave blank to show a coming-soon button
+  accent: "#ff6f91",
+  cast: [["David Lee","Director, writer, and actor"],["Actor Name","as Ari"],["Name","Cinematography"]],
+  /* Put your images in an "images" folder next to index.html and list them here.
+     tag is optional and creates filter buttons. Rename the tags to match your lookbook. */
+  images: [
+    {file:"5.jpg", tag:"America", caption:"Caption for image 5"},
+    {file:"6.jpg", tag:"America", caption:"Caption for image 6"},
+    {file:"7.jpg", tag:"America", caption:"Caption for image 7"},
+    {file:"8.jpg", tag:"America", caption:"Caption for image 8"},
+    {file:"9.jpg", tag:"America", caption:"Caption for image 9"},
+    {file:"10.jpg", tag:"America", caption:"Caption for image 10"},
+    {file:"11.jpg", tag:"America", caption:"Caption for image 11"},
+    {file:"12.jpg", tag:"America", caption:"Caption for image 12"},
+    {file:"27.jpg", tag:"America", caption:"Caption for image 27"},
+    {file:"28.jpg", tag:"America", caption:"Caption for image 28"},
+    {file:"39.jpg", tag:"America", caption:"Caption for image 39"},
+    {file:"40.jpg", tag:"America", caption:"Caption for image 40"},
+    {file:"1.jpg", tag:"Korea", caption:"Caption for image 1"},
+    {file:"2.jpg", tag:"Korea", caption:"Caption for image 2"},
+    {file:"3.jpg", tag:"Korea", caption:"Caption for image 3"},
+    {file:"4.jpg", tag:"Korea", caption:"Caption for image 4"},
+    {file:"13.jpg", tag:"Korea", caption:"Caption for image 13"},
+    {file:"14.jpg", tag:"Korea", caption:"Caption for image 14"},
+    {file:"15.jpg", tag:"Korea", caption:"Caption for image 15"},
+    {file:"16.jpg", tag:"Korea", caption:"Caption for image 16"},
+    {file:"17.jpg", tag:"Korea", caption:"Caption for image 17"},
+    {file:"18.jpg", tag:"Korea", caption:"Caption for image 18"},
+    {file:"19.jpg", tag:"Korea", caption:"Caption for image 19"},
+    {file:"20.jpg", tag:"Korea", caption:"Caption for image 20"},
+    {file:"21.jpg", tag:"Korea", caption:"Caption for image 21"},
+    {file:"22.jpg", tag:"Korea", caption:"Caption for image 22"},
+    {file:"23.jpg", tag:"Korea", caption:"Caption for image 23"},
+    {file:"24.jpg", tag:"Korea", caption:"Caption for image 24"},
+    {file:"25.jpg", tag:"Korea", caption:"Caption for image 25"},
+    {file:"26.jpg", tag:"Korea", caption:"Caption for image 26"},
+    {file:"41.jpg", tag:"Korea", caption:"Caption for image 41"},
+    {file:"42.jpg", tag:"Korea", caption:"Caption for image 42"},
+    {file:"43.jpg", tag:"Korea", caption:"Caption for image 43"},
+    {file:"44.jpg", tag:"Korea", caption:"Caption for image 44"},
+    {file:"29.jpg", tag:"Middle World", caption:"Caption for image 29"},
+    {file:"30.jpg", tag:"Middle World", caption:"Caption for image 30"},
+    {file:"31.jpg", tag:"Middle World", caption:"Caption for image 31"},
+    {file:"32.jpg", tag:"Middle World", caption:"Caption for image 32"},
+    {file:"33.jpg", tag:"Middle World", caption:"Caption for image 33"},
+    {file:"34.jpg", tag:"Middle World", caption:"Caption for image 34"},
+    {file:"35.jpg", tag:"Middle World", caption:"Caption for image 35"},
+    {file:"36.jpg", tag:"Middle World", caption:"Caption for image 36"},
+    {file:"37.jpg", tag:"Middle World", caption:"Caption for image 37"},
+    {file:"38.jpg", tag:"Middle World", caption:"Caption for image 38"},
+    {file:"45.jpg", tag:"", caption:"Caption for image 45"}
+  ],
+  heroImage: "images/1.jpg"                   // the image revealed by the torch
+};
+/* ============================================== */
+
+const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
+const num=i=>FILM.images[i].file.replace(/\.\w+$/,'');
+document.documentElement.style.setProperty('--accent',FILM.accent);
+document.title=FILM.title; $('#title').textContent=FILM.title; $('#tagline').textContent=FILM.tagline;
+$('#logline').textContent=FILM.logline;
+$('#synopsis').outerHTML=FILM.synopsis.map(p=>`<p>${p}</p>`).join('');
+$('#facts').innerHTML=FILM.facts.map(f=>`<div><span>${f[0]}</span><span>${f[1]}</span></div>`).join('');
+$('#cast-list').innerHTML=FILM.cast.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('#foot').textContent=`© ${new Date().getFullYear()} ${FILM.title}. All rights reserved.`;
+$('nav a').textContent=FILM.title.toUpperCase();
+
+/* hero torch */
+const hero=$('.hero'), cur=$('#cursor');
+['.bg','.bg-lit'].forEach(s=>$(s).style.backgroundImage=`url("${FILM.heroImage}"), linear-gradient(135deg,#3b2f6b,#12132a)`);
+function torch(x,y){hero.style.setProperty('--x',x+'px');hero.style.setProperty('--y',y+'px')}
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  const r=hero.getBoundingClientRect(); if(e.clientY>=r.top&&e.clientY<=r.bottom) torch(e.clientX,e.clientY-r.top)});
+document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.frame')));
+// idle drift (also covers touch screens)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let t=0,moved=false; hero.addEventListener('pointermove',()=>moved=true);
+  (function drift(){ if(!moved){t+=.012;torch(innerWidth*(.5+.3*Math.sin(t)),innerHeight*(.5+.22*Math.sin(t*1.7)))} requestAnimationFrame(drift)})();
+}
+
+/* lookbook */
+const strip=$('#strip'), imgs=FILM.images;
+const hues=[200,28,160,340,50,260,180,10];
+function ph(i){const h=hues[i%hues.length];return `--c1:hsl(${h},35%,28%);--c2:hsl(${h+30},40%,14%)`}
+imgs.forEach((im,i)=>{
+  const f=document.createElement('div'); f.className='frame'; f.dataset.i=i; f.dataset.tag=im.tag||''; f.tabIndex=0;
+  f.setAttribute('role','button'); f.setAttribute('aria-label',im.caption||('Image '+(i+1)));
+  const img=new Image(); img.src='images/'+im.file; img.alt=im.caption||''; img.loading='lazy'; img.draggable=false;
+  img.onload=()=>{f.style.setProperty('--ar',img.naturalWidth/img.naturalHeight)};
+  img.onerror=()=>{f.classList.add('ph');f.style.cssText+=ph(i);f.textContent=num(i);img.remove();f.dataset.missing=1};
+  f.append(img); const n=document.createElement('span'); n.className='no'; n.textContent=num(i); f.append(n);
+  strip.append(f);
+});
+// filters
+const tags=[...new Set(imgs.map(i=>i.tag).filter(Boolean))];
+if(tags.length){
+  const fl=$('#filters');
+  ['All',...tags].forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k==0);
+    b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+      strip.querySelectorAll('.frame').forEach(f=>f.classList.toggle('hide',k>0&&f.dataset.tag!==t));tgt=null;strip.scrollLeft=0;prog()};fl.append(b)});
+}
+// drag to scroll + progress
+let down=false,sx=0,sl=0,dist=0;
+strip.addEventListener('pointerdown',e=>{tgt=null;down=true;sx=e.clientX;sl=strip.scrollLeft;dist=0});
+addEventListener('pointerup',()=>{down=false;strip.classList.remove('drag')});
+strip.addEventListener('pointermove',e=>{if(!down)return;dist=Math.abs(e.clientX-sx);if(dist>5)strip.classList.add('drag');strip.scrollLeft=sl-(e.clientX-sx)});
+function prog(){const m=strip.scrollWidth-strip.clientWidth;$('#prog').style.width=(m>0?strip.scrollLeft/m*100:100)+'%';
+  $('#arrL').disabled=strip.scrollLeft<=2; $('#arrR').disabled=strip.scrollLeft>=m-2}
+strip.addEventListener('scroll',prog); addEventListener('resize',prog); prog();
+// smooth glide used by the wheel, arrows and progress bar
+let tgt=null,raf=0; const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const maxL=()=>strip.scrollWidth-strip.clientWidth;
+function glide(){const d=tgt-strip.scrollLeft; if(tgt===null){raf=0;return}
+  if(Math.abs(d)<1){strip.scrollLeft=tgt;tgt=null;raf=0;return}
+  strip.scrollLeft+=d*.2; raf=requestAnimationFrame(glide)}
+function go(x){tgt=Math.max(0,Math.min(maxL(),x)); if(reduce){strip.scrollLeft=tgt;tgt=null;return} if(!raf)raf=requestAnimationFrame(glide)}
+// mouse wheel over the lookbook scrolls it sideways; at either end the page scrolls on as normal
+strip.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.ctrlKey||maxL()<=0)return;
+  const dy=e.deltaMode===1?e.deltaY*40:e.deltaY, l=strip.scrollLeft;
+  if((dy<0&&l<=0)||(dy>0&&l>=maxL()-1)){tgt=null;return}
+  e.preventDefault(); go((tgt===null?l:tgt)+dy*1.6)
+},{passive:false});
+// resting the mouse on an arrow glides the pictures; clicking jumps further
+let hov=0;
+const stopHover=()=>{cancelAnimationFrame(hov);hov=0};
+[['#arrL',-1],['#arrR',1]].forEach(([id,dir])=>{const a=$(id);
+  a.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;stopHover();tgt=null;
+    let pos=strip.scrollLeft,last=performance.now();
+    (function run(now){const dt=Math.max(0,Math.min(50,now-last));last=now;
+      pos=Math.max(0,Math.min(maxL(),pos+dir*dt*.9)); // .9 = speed, raise for faster
+      strip.scrollLeft=pos; hov=requestAnimationFrame(run)})(last)});
+  a.addEventListener('pointerleave',stopHover);
+  a.onclick=()=>{stopHover();go(strip.scrollLeft+dir*strip.clientWidth*.8)};
+});
+// pictures light up while moving
+let still;
+strip.addEventListener('scroll',()=>{strip.classList.add('moving');clearTimeout(still);still=setTimeout(()=>strip.classList.remove('moving'),250)});
+// load every picture as the Lookbook approaches, so none arrive late
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){strip.querySelectorAll('img').forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'600px'}).observe(strip);
+$('.bar').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();go((e.clientX-r.left)/r.width*maxL())});
+
+/* globe: only the United States, Korea and the Middle World */
+(()=>{
+  const LAND={"us":[[[-132.7,56.5],[-132.8,56.5],[-132.9,56.5],[-132.9,56.6],[-132.9,56.7],[-132.8,56.8],[-132.7,56.7],[-132.6,56.6],[-132.7,56.5]],[[-132.8,56.2],[-132.9,56.3],[-133,56.3],[-133,56.4],[-132.9,56.4],[-132.9,56.5],[-132.7,56.4],[-132.6,56.4],[-132.7,56.4],[-132.7,56.3],[-132.6,56.3],[-132.7,56.3],[-132.8,56.2]],[[-134.3,58.2],[-134.5,58.2],[-134.6,58.2],[-134.7,58.3],[-134.6,58.3],[-134.5,58.3],[-134.4,58.3],[-134.3,58.2]],[[-144.6,59.8],[-144.5,59.9],[-144.4,60],[-144.2,60],[-144.4,59.9],[-144.6,59.8]],[[-148,60.1],[-148.1,60],[-148.3,60.1],[-148.2,60.1],[-148.1,60.2],[-147.9,60.1],[-148,60.1]],[[-152,60.4],[-152.1,60.4],[-152,60.4],[-152,60.5],[-151.9,60.5],[-152,60.4]],[[-166.2,53.7],[-166.3,53.8],[-166.2,53.8],[-166.1,53.8],[-166.2,53.8],[-166.2,53.7]],[[-176,51.8],[-176.1,51.8],[-176.2,51.8],[-176.2,51.9],[-176.1,51.8],[-176,51.8]],[[-171.5,63.6],[-171.4,63.6],[-171.3,63.6],[-171.2,63.6],[-171,63.6],[-170.9,63.6],[-170.7,63.7],[-170.6,63.7],[-170.4,63.7],[-170.3,63.7],[-170.2,63.6],[-170.1,63.6],[-170.1,63.5],[-170,63.5],[-169.8,63.4],[-169.6,63.4],[-169.4,63.3],[-169.3,63.4],[-169.2,63.3],[-169,63.3],[-168.7,63.3],[-168.8,63.2],[-168.9,63.2],[-169.1,63.2],[-169.4,63.2],[-169.5,63.1],[-169.6,63.1],[-169.6,63],[-169.7,63],[-169.8,63.1],[-169.9,63.1],[-170,63.2],[-170.1,63.2],[-170.2,63.2],[-170.3,63.3],[-170.4,63.3],[-170.5,63.4],[-170.8,63.4],[-171,63.5],[-171.1,63.4],[-171.2,63.4],[-171.3,63.4],[-171.4,63.3],[-171.5,63.3],[-171.6,63.4],[-171.7,63.4],[-171.8,63.4],[-171.8,63.5],[-171.8,63.6],[-171.7,63.7],[-171.6,63.7],[-171.5,63.6]],[[-166.1,60.4],[-166,60.3],[-165.8,60.3],[-165.7,60.3],[-165.7,60.2],[-165.7,60.1],[-165.6,60],[-165.6,59.9],[-165.8,59.9],[-165.9,59.9],[-166.1,59.8],[-166.2,59.8],[-166.3,59.8],[-166.6,59.9],[-167,60],[-167.1,60],[-167.3,60.1],[-167.4,60.2],[-167.3,60.2],[-166.8,60.2],[-166.8,60.3],[-166.7,60.3],[-166.6,60.3],[-166.5,60.4],[-166.4,60.4],[-166.2,60.4],[-166.1,60.4]],[[-152.9,57.8],[-152.8,57.8],[-152.7,57.8],[-152.6,57.8],[-152.5,57.9],[-152.4,57.8],[-152.5,57.7],[-152.4,57.6],[-152.2,57.6],[-152.3,57.5],[-152.4,57.5],[-152.6,57.5],[-152.8,57.5],[-152.9,57.5],[-153,57.5],[-152.8,57.5],[-152.7,57.4],[-152.7,57.3],[-152.8,57.3],[-152.9,57.3],[-153,57.3],[-153.1,57.2],[-153.3,57.2],[-153.4,57.2],[-153.5,57.1],[-153.6,57.1],[-153.7,57.1],[-153.6,57],[-153.8,56.9],[-154,56.8],[-154.1,56.8],[-153.8,57],[-153.9,57],[-154,57],[-154.1,57],[-154.1,57.1],[-154,57.1],[-154.1,57.1],[-154.2,57.1],[-154.3,57.1],[-154.4,57.1],[-154.3,57.1],[-154.2,57.1],[-154.2,57],[-154.3,56.9],[-154.5,57],[-154.6,57.2],[-154.7,57.3],[-154.7,57.4],[-154.5,57.6],[-154.4,57.6],[-154.3,57.6],[-154.2,57.7],[-154.1,57.7],[-154,57.6],[-153.9,57.5],[-153.9,57.4],[-153.8,57.4],[-153.8,57.3],[-153.7,57.3],[-153.8,57.4],[-153.8,57.6],[-153.7,57.6],[-153.7,57.7],[-153.8,57.7],[-153.9,57.8],[-153.8,57.9],[-153.7,57.9],[-153.6,57.8],[-153.5,57.7],[-153.4,57.8],[-153.3,57.8],[-153.2,57.8],[-153.2,57.9],[-153.2,58],[-152.9,57.9],[-152.9,57.8]],[[-130,55.9],[-130.1,55.8],[-130.1,55.7],[-130.1,55.6],[-130.1,55.5],[-130.1,55.4],[-130,55.3],[-130.2,55.1],[-130.2,55],[-130.3,54.9],[-130.5,54.8],[-130.6,54.8],[-130.8,54.8],[-130.9,55],[-131,55.1],[-131,55.2],[-130.8,55.3],[-130.7,55.3],[-130.8,55.3],[-130.9,55.4],[-130.9,55.5],[-130.9,55.6],[-130.9,55.7],[-131,55.8],[-131.1,56],[-131,56.1],[-131.3,56],[-131.6,55.9],[-131.8,55.9],[-131.8,55.8],[-131.8,55.7],[-131.9,55.6],[-132,55.5],[-132.1,55.6],[-132.2,55.6],[-132.2,55.7],[-132.2,55.8],[-132.1,55.8],[-132,55.9],[-131.8,56.2],[-131.7,56.2],[-131.6,56.2],[-131.8,56.2],[-131.9,56.2],[-131.9,56.3],[-132,56.3],[-132,56.4],[-132.1,56.4],[-132.2,56.4],[-132.3,56.5],[-132.3,56.6],[-132.4,56.6],[-132.5,56.6],[-132.5,56.8],[-132.6,56.8],[-132.7,56.8],[-132.8,56.9],[-132.8,57],[-132.8,57.1],[-132.9,57],[-133.5,57.2],[-133.4,57.3],[-133.5,57.6],[-133.6,57.6],[-133.6,57.7],[-133.3,57.6],[-133.1,57.6],[-133.4,57.7],[-133.5,57.8],[-133.5,57.9],[-133.2,57.9],[-133.5,57.9],[-133.6,57.9],[-133.7,57.8],[-133.7,57.9],[-133.8,57.9],[-133.9,58],[-134,58.1],[-134.1,58.1],[-134.1,58.2],[-134,58.3],[-133.9,58.5],[-134,58.4],[-134.1,58.3],[-134.2,58.2],[-134.3,58.2],[-134.3,58.3],[-134.5,58.4],[-134.7,58.4],[-134.8,58.5],[-134.9,58.6],[-135,58.7],[-135,58.8],[-135.1,58.8],[-135.2,59.1],[-135.3,59.2],[-135.4,59.3],[-135.3,59.4],[-135.4,59.4],[-135.4,59.3],[-135.5,59.3],[-135.4,59.2],[-135.5,59.2],[-135.4,59.1],[-135.3,58.9],[-135.3,58.8],[-135.2,58.7],[-135.2,58.6],[-135.2,58.5],[-135.1,58.3],[-135,58.3],[-135.1,58.3],[-135.1,58.2],[-135.3,58.3],[-135.4,58.3],[-135.4,58.4],[-135.6,58.4],[-135.9,58.4],[-135.9,58.5],[-135.9,58.6],[-136,58.8],[-135.8,58.9],[-135.9,58.9],[-136,58.9],[-136.1,58.9],[-136.1,59],[-136.2,59],[-136.2,58.9],[-136.1,58.9],[-136.1,58.8],[-136.2,58.8],[-136.3,58.8],[-136.4,58.8],[-136.5,58.8],[-136.5,58.9],[-136.6,58.9],[-136.8,59],[-137,59],[-136.9,58.9],[-137,58.9],[-137.1,58.9],[-137,58.9],[-136.9,58.9],[-136.7,58.8],[-136.6,58.8],[-136.5,58.8],[-136.5,58.7],[-136.4,58.7],[-136.5,58.6],[-136.3,58.6],[-136.2,58.6],[-136.1,58.5],[-136.1,58.4],[-136.5,58.3],[-136.6,58.2],[-136.7,58.3],[-136.9,58.3],[-137.1,58.4],[-137.5,58.6],[-137.6,58.6],[-137.7,58.7],[-137.9,58.8],[-138,58.9],[-138.2,59],[-138.4,59.1],[-138.5,59.1],[-138.6,59.1],[-138.5,59.2],[-138.7,59.2],[-138.9,59.2],[-139.3,59.4],[-139.6,59.5],[-139.7,59.5],[-139.8,59.5],[-139.8,59.6],[-139.7,59.6],[-139.6,59.6],[-139.5,59.7],[-139.6,59.8],[-139.6,59.9],[-139.5,60],[-139.4,60],[-139.3,59.9],[-139.3,59.8],[-139.3,59.7],[-139.3,59.6],[-139.3,59.7],[-139.2,59.8],[-139,59.8],[-139.2,59.9],[-139.4,60],[-139.5,60],[-139.6,60],[-139.8,59.8],[-139.9,59.8],[-140.2,59.7],[-140.4,59.7],[-140.6,59.7],[-140.8,59.7],[-141.3,59.9],[-141.4,59.9],[-141.3,60],[-141.3,60.1],[-141.4,60.1],[-141.4,60],[-141.5,60],[-141.7,60],[-142.1,60],[-142.5,60.1],[-142.9,60.1],[-143.5,60.1],[-143.8,60],[-144,60],[-144.1,60],[-144.2,60],[-144.1,60.1],[-144.2,60.2],[-144.3,60.2],[-144.5,60.2],[-144.6,60.2],[-144.7,60.2],[-144.7,60.3],[-144.9,60.3],[-144.9,60.5],[-144.8,60.5],[-144.8,60.6],[-144.7,60.7],[-144.9,60.6],[-145,60.5],[-145.1,60.5],[-145.2,60.4],[-145.4,60.4],[-145.6,60.4],[-145.7,60.5],[-145.8,60.5],[-145.9,60.5],[-145.8,60.5],[-145.8,60.6],[-145.7,60.6],[-145.7,60.7],[-146.1,60.7],[-146.2,60.7],[-146.3,60.7],[-146.5,60.7],[-146.6,60.7],[-146.5,60.7],[-146.5,60.8],[-146.4,60.8],[-146.5,60.8],[-146.6,60.9],[-146.6,61],[-146.6,61.1],[-146.3,61.1],[-146.4,61.1],[-146.6,61.1],[-146.7,61.1],[-146.9,61],[-147,61],[-147.1,61],[-147.2,61],[-147.3,61],[-147.3,60.9],[-147.4,60.9],[-147.5,61],[-147.6,61],[-147.6,60.9],[-147.7,60.9],[-147.8,60.9],[-147.9,60.9],[-148,60.9],[-148,61],[-147.8,61.2],[-148,61.1],[-148.2,61.1],[-148.3,61.1],[-148.4,61],[-148.3,61],[-148.2,61],[-148.3,60.9],[-148.4,60.8],[-148.5,60.8],[-148.6,60.8],[-148.4,60.7],[-148.3,60.7],[-148.3,60.6],[-148.5,60.6],[-148.6,60.5],[-148.4,60.5],[-148.3,60.5],[-148.2,60.5],[-148.1,60.6],[-148,60.6],[-148,60.5],[-148,60.4],[-148.1,60.4],[-148.2,60.4],[-148.2,60.3],[-148.2,60.2],[-148.2,60.1],[-148.3,60.1],[-148.4,60],[-148.5,60],[-148.6,60],[-148.8,59.9],[-148.8,60],[-149,60],[-149.1,60],[-149.3,60],[-149.4,60.1],[-149.4,60],[-149.5,60],[-149.6,59.9],[-149.6,59.8],[-149.7,59.9],[-149.8,59.9],[-149.8,59.8],[-149.8,59.7],[-150,59.8],[-150,59.7],[-150.2,59.6],[-150.3,59.6],[-150.5,59.5],[-150.6,59.6],[-150.6,59.5],[-150.7,59.4],[-150.9,59.3],[-150.9,59.2],[-151,59.2],[-151.1,59.3],[-151.2,59.3],[-151.2,59.2],[-151.3,59.2],[-151.4,59.2],[-151.5,59.2],[-151.6,59.2],[-151.7,59.2],[-151.9,59.3],[-152,59.3],[-151.9,59.3],[-151.9,59.4],[-151.7,59.5],[-151.5,59.5],[-151.4,59.5],[-151.3,59.6],[-151.2,59.6],[-151,59.8],[-151.1,59.8],[-151.4,59.7],[-151.5,59.6],[-151.5,59.7],[-151.8,59.7],[-151.9,59.8],[-151.8,59.9],[-151.7,60],[-151.6,60.1],[-151.5,60.2],[-151.4,60.3],[-151.3,60.5],[-151.3,60.6],[-151.4,60.7],[-151.3,60.7],[-151,60.8],[-150.8,60.9],[-150.4,61],[-150.3,61],[-150.2,61],[-150.1,60.9],[-150,60.9],[-149.9,61],[-149.6,61],[-149.2,60.9],[-149.1,60.9],[-149.5,61],[-149.6,61],[-150,61.1],[-150.1,61.2],[-150,61.2],[-149.9,61.2],[-149.9,61.3],[-149.8,61.3],[-149.7,61.4],[-149.6,61.4],[-149.3,61.5],[-149.4,61.5],[-149.6,61.5],[-149.7,61.5],[-149.8,61.4],[-149.9,61.4],[-149.9,61.3],[-150,61.3],[-150.1,61.3],[-150.5,61.3],[-150.6,61.3],[-150.9,61.2],[-151.1,61.1],[-151.3,61],[-151.5,61],[-151.6,61],[-151.7,60.9],[-151.8,60.9],[-151.8,60.8],[-151.8,60.7],[-151.9,60.7],[-152,60.7],[-152.3,60.5],[-152.3,60.4],[-152.4,60.3],[-152.5,60.3],[-152.7,60.2],[-152.8,60.2],[-152.9,60.3],[-153,60.3],[-152.9,60.2],[-152.8,60.2],[-152.7,60.1],[-152.6,60.1],[-152.6,60],[-152.7,60],[-152.8,59.9],[-152.9,59.9],[-153.1,59.9],[-153.2,59.9],[-153.2,59.8],[-153,59.8],[-153,59.7],[-153.1,59.7],[-153.2,59.7],[-153.4,59.7],[-153.5,59.7],[-153.7,59.6],[-153.6,59.6],[-153.7,59.5],[-153.8,59.5],[-154.1,59.4],[-154.1,59.3],[-154.1,59.2],[-154.2,59.2],[-154.1,59.1],[-153.9,59.1],[-153.8,59.1],[-153.7,59],[-153.4,59],[-153.3,58.9],[-153.4,58.8],[-153.6,58.7],[-153.7,58.6],[-153.8,58.6],[-153.9,58.6],[-154,58.5],[-154.1,58.4],[-154.3,58.3],[-154.2,58.3],[-154.2,58.2],[-154.3,58.1],[-154.4,58.1],[-154.6,58.1],[-155,58],[-155.1,57.9],[-155.3,57.8],[-155.4,57.8],[-155.5,57.8],[-155.6,57.7],[-155.7,57.6],[-155.8,57.6],[-156,57.5],[-156.1,57.4],[-156.2,57.5],[-156.2,57.4],[-156.4,57.4],[-156.5,57.3],[-156.4,57.3],[-156.4,57.2],[-156.5,57.1],[-156.6,57.1],[-156.6,57],[-156.7,57],[-156.8,57],[-156.9,56.9],[-157,56.9],[-157.1,56.9],[-157.1,56.8],[-157.2,56.8],[-157.3,56.8],[-157.4,56.8],[-157.5,56.8],[-157.5,56.7],[-157.6,56.6],[-157.7,56.6],[-157.8,56.7],[-157.9,56.6],[-158,56.6],[-158.1,56.6],[-158,56.5],[-157.9,56.5],[-158,56.5],[-158.1,56.5],[-158.2,56.5],[-158.4,56.5],[-158.4,56.4],[-158.5,56.3],[-158.6,56.3],[-158.5,56.3],[-158.4,56.3],[-158.3,56.3],[-158.3,56.2],[-158.4,56.1],[-158.5,56.1],[-158.5,56.2],[-158.6,56.2],[-158.7,56],[-158.8,56],[-159.4,55.8],[-159.5,55.8],[-159.5,55.7],[-159.6,55.7],[-159.7,55.6],[-159.7,55.8],[-159.8,55.8],[-159.9,55.8],[-160,55.8],[-160.2,55.7],[-160.4,55.6],[-160.5,55.6],[-160.5,55.5],[-160.6,55.5],[-160.6,55.6],[-160.7,55.5],[-160.8,55.5],[-160.9,55.5],[-161,55.5],[-161,55.4],[-161.1,55.4],[-161.2,55.4],[-161.4,55.4],[-161.5,55.4],[-161.5,55.5],[-161.4,55.5],[-161.4,55.6],[-161.3,55.6],[-161.2,55.5],[-161.2,55.6],[-161.3,55.6],[-161.4,55.6],[-161.5,55.6],[-161.6,55.6],[-161.7,55.6],[-161.7,55.5],[-161.7,55.4],[-162,55.2],[-162.1,55.1],[-162.2,55.1],[-162.3,55.1],[-162.4,55.1],[-162.5,55.1],[-162.4,55.1],[-162.5,55.2],[-162.6,55.2],[-162.6,55.1],[-162.6,55],[-162.7,55],[-162.8,55],[-162.9,55],[-163,55],[-163.1,55.1],[-163.1,55],[-163.1,54.9],[-163.2,54.9],[-163.3,54.8],[-163.3,54.9],[-163.3,55],[-163.3,55.1],[-163.1,55.2],[-163,55.2],[-162.9,55.2],[-162.9,55.3],[-162.8,55.3],[-162.7,55.4],[-162.5,55.5],[-162.3,55.6],[-162.2,55.7],[-161.9,55.8],[-161.7,55.9],[-161.2,56],[-161.1,56],[-161,56],[-160.9,56],[-160.9,55.9],[-161,55.9],[-160.9,55.8],[-160.8,55.8],[-160.7,55.8],[-160.8,55.9],[-160.7,55.9],[-160.6,55.9],[-160.5,55.9],[-160.5,55.8],[-160.4,55.8],[-160.3,55.8],[-160.3,55.9],[-160.5,55.9],[-160.5,56],[-160.5,56.1],[-160.4,56.2],[-160.3,56.3],[-160.1,56.4],[-160,56.4],[-159.8,56.6],[-159.3,56.7],[-159.2,56.8],[-159,56.9],[-158.9,56.9],[-158.9,56.8],[-158.8,56.8],[-158.7,56.8],[-158.7,56.9],[-158.7,57],[-158.6,57.1],[-158.5,57.2],[-158.3,57.3],[-158.2,57.3],[-158.1,57.4],[-158,57.4],[-157.9,57.5],[-157.8,57.5],[-157.7,57.5],[-157.6,57.5],[-157.5,57.5],[-157.6,57.5],[-157.6,57.6],[-157.7,57.6],[-157.7,57.7],[-157.6,57.9],[-157.6,58.1],[-157.4,58.2],[-157.2,58.2],[-157.3,58.2],[-157.4,58.2],[-157.5,58.3],[-157.5,58.4],[-157.5,58.5],[-157.2,58.6],[-157,58.7],[-157,58.8],[-156.9,59],[-156.8,59.1],[-157,59],[-157.1,58.9],[-157.7,58.7],[-158,58.6],[-158.2,58.6],[-158.3,58.6],[-158.4,58.7],[-158.4,58.8],[-158.5,58.9],[-158.4,59],[-158.3,59],[-158.2,59],[-158.1,59],[-158.2,59],[-158.4,59.1],[-158.5,59.1],[-158.6,59],[-158.7,58.9],[-158.8,59],[-158.8,58.9],[-158.8,58.8],[-158.9,58.7],[-158.8,58.5],[-158.8,58.4],[-159,58.4],[-159.1,58.5],[-159.4,58.7],[-159.5,58.8],[-159.7,58.9],[-159.8,58.8],[-159.9,58.8],[-160.2,58.9],[-160.3,59],[-160.4,59.1],[-160.5,59],[-160.7,59],[-160.8,58.9],[-160.9,58.9],[-161.2,58.8],[-161.3,58.8],[-161.3,58.7],[-161.4,58.7],[-161.8,58.6],[-162.1,58.6],[-162,58.7],[-161.9,58.7],[-161.7,58.8],[-161.8,58.9],[-161.8,59],[-161.6,59.1],[-161.8,59.1],[-161.9,59.1],[-162,59.1],[-162,59.3],[-161.9,59.4],[-161.8,59.5],[-161.8,59.6],[-161.9,59.7],[-162.1,60],[-162.2,60.2],[-162.4,60.3],[-162.3,60.5],[-162.1,60.6],[-161.9,60.7],[-162,60.7],[-162.1,60.7],[-162.2,60.6],[-162.3,60.6],[-162.5,60.4],[-162.6,60.3],[-162.7,60.3],[-162.5,60.2],[-162.5,60.1],[-162.5,60],[-162.6,60],[-162.7,60],[-162.9,59.9],[-163.2,59.8],[-163.7,59.8],[-163.9,59.8],[-164.1,59.9],[-164.1,60],[-164.5,60.1],[-164.7,60.3],[-164.8,60.3],[-164.9,60.3],[-165.1,60.4],[-165,60.5],[-165.1,60.5],[-165.2,60.5],[-165.4,60.5],[-165,60.7],[-164.9,60.9],[-164.8,60.9],[-164.7,60.9],[-164.5,60.8],[-164.4,60.8],[-164.3,60.8],[-164.3,60.7],[-164.3,60.6],[-164.4,60.6],[-164.3,60.6],[-164.1,60.7],[-164,60.8],[-163.9,60.8],[-163.9,60.7],[-163.8,60.7],[-163.7,60.6],[-163.5,60.7],[-163.4,60.8],[-163.5,60.8],[-163.6,60.8],[-163.9,60.9],[-163.8,60.9],[-163.7,60.9],[-163.6,60.9],[-163.7,60.9],[-163.7,61],[-164,60.9],[-164.4,60.9],[-164.8,60.9],[-165.1,60.9],[-165.2,61],[-165,61],[-164.9,61.1],[-165.1,61.1],[-165.1,61.2],[-165.2,61.2],[-165.3,61.2],[-165.2,61.3],[-165.3,61.3],[-165.4,61.2],[-165.4,61.1],[-165.5,61.1],[-165.6,61.1],[-165.6,61.2],[-165.7,61.3],[-165.9,61.3],[-165.9,61.4],[-165.8,61.5],[-166,61.6],[-166.1,61.5],[-166.2,61.5],[-166.2,61.6],[-166.2,61.7],[-166.1,61.7],[-166.1,61.6],[-165.8,61.7],[-166,61.7],[-166.1,61.8],[-166,61.8],[-165.8,61.8],[-165.6,61.9],[-165.7,61.9],[-165.7,62],[-165.7,62.1],[-165.4,62.3],[-165.2,62.5],[-165.1,62.5],[-165,62.5],[-164.9,62.5],[-164.8,62.5],[-164.8,62.6],[-164.7,62.6],[-164.6,62.7],[-164.7,62.7],[-164.8,62.6],[-164.8,62.7],[-164.8,62.8],[-164.8,62.9],[-164.8,63],[-164.7,63],[-164.4,63],[-164.4,63.1],[-164.5,63.1],[-164.5,63.2],[-164.4,63.2],[-164.1,63.3],[-163.9,63.2],[-163.7,63.2],[-163.6,63.1],[-163.7,63.1],[-163.7,63],[-163.6,63.1],[-163.5,63.1],[-163.4,63.1],[-163.4,63],[-163.3,63],[-163.1,63.1],[-162.9,63.1],[-162.8,63.2],[-162.6,63.3],[-162.4,63.5],[-162.3,63.5],[-162.2,63.5],[-162.1,63.5],[-162,63.5],[-161.5,63.5],[-161.3,63.5],[-161.1,63.6],[-160.9,63.7],[-160.8,63.7],[-160.8,63.8],[-160.8,63.9],[-160.9,64],[-161,64.3],[-161.2,64.4],[-161.4,64.4],[-161.5,64.4],[-161.4,64.5],[-161.2,64.5],[-161,64.5],[-160.9,64.6],[-160.8,64.7],[-160.9,64.8],[-161,64.8],[-161.1,64.9],[-161.2,64.9],[-161.5,64.8],[-161.6,64.8],[-161.8,64.8],[-161.9,64.7],[-162.2,64.7],[-162.3,64.6],[-162.6,64.5],[-162.7,64.4],[-162.8,64.4],[-162.9,64.5],[-163.2,64.7],[-163.3,64.6],[-163.2,64.6],[-163.2,64.5],[-163.1,64.5],[-163.1,64.4],[-163.3,64.5],[-163.5,64.6],[-163.7,64.6],[-164.3,64.6],[-164.7,64.5],[-164.8,64.5],[-164.9,64.5],[-165,64.5],[-165.1,64.5],[-165.4,64.5],[-166.1,64.6],[-166.3,64.6],[-166.5,64.7],[-166.5,64.8],[-166.4,64.8],[-166.4,64.9],[-166.6,65],[-166.8,65.1],[-166.9,65.2],[-166.9,65.1],[-166.8,65.1],[-166.5,65.2],[-166.3,65.3],[-166.1,65.3],[-166.2,65.3],[-166.6,65.4],[-166.7,65.3],[-167.4,65.4],[-168,65.6],[-168.1,65.7],[-168,65.7],[-167.9,65.7],[-167.6,65.8],[-167.4,65.9],[-167.1,65.9],[-167,65.9],[-166.9,66],[-166.7,66.1],[-166.5,66.1],[-166.4,66.1],[-166.2,66.2],[-166.1,66.1],[-166,66.1],[-165.7,66.1],[-165.6,66.1],[-165.6,66.2],[-165.8,66.2],[-165.8,66.3],[-165.4,66.4],[-165.2,66.4],[-165.1,66.4],[-164.7,66.6],[-164.5,66.6],[-164.1,66.6],[-163.7,66.6],[-163.6,66.6],[-163.8,66.6],[-163.9,66.6],[-163.8,66.6],[-163.8,66.5],[-163.9,66.4],[-163.9,66.3],[-164,66.3],[-164,66.2],[-163.7,66.1],[-163.2,66.1],[-162.9,66.1],[-162.7,66.1],[-162.6,66.1],[-162.2,66.1],[-161.9,66],[-161.8,66.1],[-161.6,66.2],[-161.5,66.3],[-161.3,66.2],[-161.2,66.2],[-161.1,66.2],[-161,66.2],[-161.1,66.3],[-161.5,66.4],[-161.8,66.4],[-161.9,66.4],[-161.9,66.5],[-162.2,66.7],[-162.3,66.7],[-162.5,66.7],[-162.5,66.8],[-162.6,66.9],[-162.5,66.9],[-162.4,66.9],[-162.3,66.9],[-162.1,66.8],[-162,66.8],[-162.1,66.7],[-161.9,66.6],[-161.6,66.5],[-161.3,66.5],[-161.2,66.5],[-161,66.5],[-160.8,66.4],[-160.6,66.4],[-160.2,66.4],[-160.2,66.5],[-160.3,66.6],[-160.4,66.6],[-160.6,66.6],[-160.9,66.7],[-161.1,66.7],[-161.4,66.6],[-161.6,66.6],[-161.7,66.6],[-161.9,66.7],[-161.9,66.8],[-161.7,66.9],[-161.6,67],[-161.7,67],[-162,67.1],[-162.4,67],[-162.4,67.1],[-162.6,67],[-162.8,67],[-163,67],[-163.5,67.1],[-163.7,67.2],[-163.8,67.3],[-163.9,67.5],[-164.1,67.6],[-165.4,68],[-166,68.2],[-166.2,68.3],[-166.4,68.3],[-166.6,68.3],[-166.8,68.4],[-166.6,68.4],[-166.5,68.4],[-166.6,68.4],[-166.4,68.4],[-166.3,68.6],[-166.2,68.8],[-166.2,68.9],[-165.5,68.9],[-165,68.9],[-164.9,68.9],[-164.3,68.9],[-164.1,69],[-163.9,69],[-163.5,69.2],[-163.2,69.3],[-163.2,69.4],[-163.1,69.5],[-163.1,69.6],[-163,69.8],[-162.3,70.1],[-162.1,70.2],[-162,70.3],[-161.9,70.3],[-161.8,70.3],[-161.8,70.2],[-161.9,70.2],[-162,70.2],[-162.1,70.2],[-162,70.2],[-161.8,70.2],[-161.6,70.2],[-161,70.3],[-160.6,70.4],[-160.1,70.6],[-160,70.6],[-160.1,70.5],[-160,70.4],[-160.1,70.3],[-159.9,70.3],[-159.9,70.4],[-159.8,70.5],[-159.7,70.5],[-159.4,70.5],[-159.7,70.5],[-160,70.6],[-160.1,70.6],[-159.7,70.8],[-159.3,70.9],[-159.2,70.9],[-159.2,70.8],[-159.3,70.8],[-159.2,70.7],[-159.1,70.8],[-159,70.8],[-158.6,70.8],[-158.5,70.8],[-158,70.8],[-157.9,70.9],[-157.6,70.9],[-157.3,71],[-157.2,71.1],[-157,71.2],[-156.8,71.3],[-156.5,71.4],[-156.4,71.4],[-156.5,71.4],[-156.6,71.3],[-156.5,71.3],[-155.8,71.2],[-155.6,71.2],[-155.6,71.1],[-155.8,71],[-156.1,70.9],[-156,70.9],[-156,70.8],[-155.9,70.8],[-155.7,70.9],[-155.6,70.9],[-155.3,71],[-155.2,71.1],[-154.9,71.1],[-154.8,71],[-154.7,71],[-154.7,70.9],[-154.8,70.9],[-154.6,70.8],[-154.4,70.8],[-154.2,70.8],[-153.9,70.9],[-153.7,70.9],[-153.5,70.9],[-153.2,70.9],[-152.8,70.9],[-152.7,70.9],[-152.5,70.9],[-152.3,70.8],[-152.2,70.8],[-152.4,70.7],[-152.5,70.7],[-152.4,70.6],[-152.3,70.6],[-152.2,70.6],[-151.8,70.6],[-151.8,70.5],[-151.9,70.5],[-151.2,70.4],[-151.1,70.5],[-151,70.5],[-150.7,70.5],[-150.5,70.5],[-150.4,70.4],[-150.3,70.4],[-150.2,70.4],[-149.9,70.5],[-149.5,70.5],[-149.4,70.5],[-149.3,70.5],[-148.8,70.4],[-148.7,70.4],[-148.5,70.3],[-148.4,70.3],[-148.2,70.4],[-148.1,70.4],[-148,70.3],[-147.9,70.3],[-147.8,70.2],[-147.7,70.2],[-147.1,70.2],[-146.7,70.2],[-146.3,70.2],[-146.1,70.2],[-145.8,70.2],[-145.4,70.1],[-145.2,70],[-144.6,70],[-144.4,70],[-144.1,70.1],[-143.7,70.1],[-143.6,70.1],[-143.4,70.1],[-143.3,70.1],[-143.2,70.1],[-142.7,70],[-142.4,69.9],[-142.3,69.9],[-141.7,69.8],[-141.5,69.7],[-141.4,69.7],[-141.3,69.6],[-141.3,69.7],[-141.1,69.7],[-141,69.7],[-141,69.4],[-141,69.1],[-141,68.8],[-141,68.5],[-141,68.2],[-141,67.9],[-141,67.6],[-141,67.3],[-141,67],[-141,66.7],[-141,66.4],[-141,66.1],[-141,65.9],[-141,65.6],[-141,65.3],[-141,65],[-141,64.7],[-141,64.4],[-141,64.1],[-141,63.8],[-141,63.5],[-141,63.2],[-141,62.9],[-141,62.6],[-141,62.3],[-141,62.1],[-141,61.8],[-141,61.5],[-141,61.2],[-141,60.9],[-141,60.6],[-141,60.3],[-140.8,60.3],[-140.5,60.2],[-140.5,60.3],[-140.2,60.2],[-140,60.2],[-139.8,60.3],[-139.7,60.3],[-139.5,60.3],[-139.2,60.3],[-139.1,60.3],[-139.1,60.2],[-139.2,60.1],[-139,60],[-138.9,59.9],[-138.7,59.9],[-138.6,59.8],[-138.5,59.7],[-138.3,59.6],[-138.2,59.5],[-138,59.4],[-137.9,59.4],[-137.7,59.3],[-137.6,59.2],[-137.5,59.1],[-137.5,59],[-137.5,58.9],[-137.4,58.9],[-137.3,59],[-137.1,59],[-136.9,59.1],[-136.8,59.1],[-136.6,59.2],[-136.5,59.3],[-136.5,59.5],[-136.3,59.5],[-136.2,59.5],[-136.3,59.6],[-136.1,59.6],[-135.9,59.7],[-135.7,59.7],[-135.5,59.8],[-135.4,59.7],[-135.3,59.7],[-135,59.6],[-135,59.5],[-135.1,59.4],[-134.9,59.3],[-134.8,59.3],[-134.7,59.2],[-134.6,59.2],[-134.4,59.1],[-134.4,59],[-134.3,58.9],[-134.2,58.8],[-134.1,58.8],[-134,58.8],[-133.8,58.7],[-133.7,58.6],[-133.5,58.5],[-133.4,58.4],[-133.4,58.3],[-133.3,58.2],[-133.1,58.1],[-133,57.9],[-132.9,57.9],[-132.8,57.8],[-132.7,57.6],[-132.6,57.5],[-132.4,57.4],[-132.3,57.3],[-132.2,57.2],[-132.3,57.1],[-132.2,57],[-132,57],[-132.1,57],[-132.1,56.9],[-132,56.8],[-131.9,56.8],[-131.9,56.7],[-131.8,56.7],[-131.8,56.6],[-131.7,56.6],[-131.6,56.6],[-131.5,56.6],[-131.3,56.5],[-131.2,56.4],[-131.1,56.4],[-130.9,56.4],[-130.7,56.3],[-130.5,56.2],[-130.4,56.1],[-130.2,56.1],[-130.1,56.1],[-130,56],[-130,55.9]],[[-163.5,55],[-163.4,54.8],[-163.3,54.8],[-163.2,54.7],[-163.1,54.7],[-163.4,54.7],[-163.5,54.6],[-163.6,54.6],[-164.1,54.6],[-164.2,54.6],[-164.3,54.5],[-164.4,54.4],[-164.5,54.4],[-164.6,54.4],[-164.7,54.4],[-164.8,54.4],[-164.9,54.5],[-164.9,54.6],[-164.8,54.7],[-164.7,54.7],[-164.5,54.9],[-164.4,54.9],[-164.3,54.9],[-164.1,55],[-163.9,55],[-163.8,55],[-163.6,55.1],[-163.6,55],[-163.5,55]],[[-133.3,55.5],[-133.4,55.4],[-133.5,55.4],[-133.5,55.3],[-133.6,55.3],[-133.6,55.4],[-133.7,55.5],[-133.6,55.5],[-133.5,55.5],[-133.3,55.6],[-133.3,55.5]],[[-131.3,55.1],[-131.2,55],[-131.2,54.9],[-131.3,54.9],[-131.4,54.9],[-131.5,54.9],[-131.4,55],[-131.5,55],[-131.6,55],[-131.6,55.1],[-131.6,55.2],[-131.6,55.3],[-131.5,55.3],[-131.4,55.2],[-131.3,55.1]],[[-132.1,56.1],[-132.1,55.9],[-132.2,56],[-132.3,55.9],[-132.4,55.9],[-132.4,56],[-132.5,56.1],[-132.6,56.1],[-132.7,56.1],[-132.7,56.2],[-132.6,56.2],[-132.5,56.3],[-132.4,56.5],[-132.3,56.5],[-132.2,56.4],[-132.1,56.2],[-132.1,56.1]],[[-131,55.5],[-131,55.4],[-131.1,55.3],[-131.2,55.2],[-131.3,55.2],[-131.3,55.3],[-131.4,55.3],[-131.4,55.4],[-131.5,55.4],[-131.5,55.3],[-131.6,55.3],[-131.7,55.2],[-131.8,55.2],[-131.8,55.4],[-131.8,55.5],[-131.6,55.6],[-131.6,55.8],[-131.3,56],[-131.2,55.9],[-131.1,55.9],[-131,55.7],[-131,55.6],[-131,55.5]],[[-133.4,57],[-133.3,57],[-133.2,57],[-133.1,57],[-133,56.9],[-133,56.8],[-133,56.7],[-133,56.6],[-133.1,56.7],[-133.2,56.8],[-133.3,56.8],[-133.2,56.7],[-133.2,56.6],[-133.1,56.6],[-133.1,56.5],[-133.2,56.5],[-133.4,56.5],[-133.5,56.5],[-133.6,56.5],[-133.7,56.6],[-133.7,56.7],[-133.7,56.8],[-133.8,56.9],[-133.9,57],[-134,57],[-133.9,57.1],[-133.7,57.1],[-133.4,57]],[[-132.9,54.9],[-132.8,54.9],[-132.7,54.9],[-132.6,54.9],[-132.6,54.8],[-132.7,54.7],[-132.8,54.7],[-132.9,54.8],[-133,54.9],[-133.1,54.9],[-133.1,55],[-133.2,55.1],[-133.2,55.2],[-133.3,55.2],[-133.4,55.2],[-133.5,55.3],[-133.4,55.3],[-133.3,55.3],[-133.1,55.2],[-133,55.1],[-133,55],[-132.9,55],[-132.9,54.9]],[[-146.4,60.5],[-146.4,60.4],[-146.2,60.4],[-146.1,60.4],[-146.2,60.4],[-146.4,60.3],[-146.6,60.3],[-146.7,60.4],[-146.6,60.5],[-146.4,60.5]],[[-147.7,59.8],[-147.8,59.8],[-147.9,59.8],[-147.8,59.9],[-147.7,60],[-147.6,60],[-147.5,60.1],[-147.3,60.2],[-147.2,60.3],[-147.2,60.4],[-147.1,60.4],[-147,60.3],[-147.3,60.1],[-147.4,60],[-147.5,59.9],[-147.6,59.9],[-147.7,59.8]],[[-147.7,60.5],[-147.7,60.4],[-147.7,60.3],[-147.7,60.2],[-147.8,60.2],[-147.9,60.2],[-147.9,60.3],[-147.8,60.4],[-147.8,60.5],[-147.8,60.4],[-147.7,60.4],[-147.7,60.5]],[[-147.9,60.8],[-148.1,60.8],[-148.1,60.9],[-148,60.9],[-147.9,60.9],[-147.9,60.8]],[[-153,57.1],[-153.1,57.1],[-153.2,57.1],[-153.2,57],[-153.3,57],[-153.4,57.1],[-153.3,57.2],[-152.9,57.2],[-152.9,57.1],[-153,57.1]],[[-152.5,58.5],[-152.6,58.5],[-152.6,58.6],[-152.5,58.6],[-152.4,58.6],[-152.4,58.5],[-152.5,58.5]],[[-153.2,57.8],[-153.3,57.8],[-153.4,57.9],[-153.5,57.9],[-153.5,58],[-153.3,57.9],[-153.2,57.8]],[[-154.7,56.4],[-154.8,56.4],[-154.8,56.5],[-154.7,56.5],[-154.6,56.6],[-154.5,56.6],[-154.4,56.6],[-154.5,56.5],[-154.7,56.4]],[[-154.2,56.5],[-154.3,56.5],[-154.3,56.6],[-154.2,56.6],[-154.1,56.6],[-154.1,56.5],[-154.2,56.5]],[[-160.7,55.3],[-160.6,55.3],[-160.6,55.4],[-160.6,55.3],[-160.5,55.2],[-160.6,55.2],[-160.7,55.2],[-160.8,55.2],[-160.8,55.1],[-160.8,55.2],[-160.8,55.3],[-160.8,55.4],[-160.7,55.4],[-160.7,55.3]],[[-162.3,54.8],[-162.4,54.9],[-162.3,55],[-162.2,55],[-162.2,54.9],[-162.3,54.9],[-162.3,54.8]],[[-162.6,54.4],[-162.7,54.4],[-162.8,54.4],[-162.8,54.5],[-162.6,54.5],[-162.6,54.4]],[[-159.9,55.1],[-160,55.1],[-160,55],[-160.2,54.9],[-160.2,55],[-160.2,55.1],[-160.1,55.1],[-160,55.2],[-159.9,55.3],[-159.9,55.2],[-159.8,55.2],[-159.9,55.1]],[[-165.8,54.1],[-165.9,54.1],[-165.9,54],[-165.9,54.1],[-166,54],[-166.1,54.1],[-166.1,54.2],[-166,54.2],[-165.9,54.2],[-165.8,54.2],[-165.7,54.1],[-165.8,54.1]],[[-165.6,54.1],[-165.6,54.2],[-165.7,54.3],[-165.6,54.3],[-165.5,54.3],[-165.5,54.2],[-165.4,54.2],[-165.5,54.2],[-165.6,54.1]],[[-160.9,58.6],[-161,58.6],[-161.1,58.6],[-161.1,58.7],[-161,58.7],[-160.8,58.8],[-160.7,58.8],[-160.9,58.6]],[[-172.7,60.5],[-172.5,60.4],[-172.4,60.4],[-172.3,60.3],[-172.2,60.3],[-172.4,60.3],[-172.6,60.3],[-173,60.5],[-173.1,60.5],[-173,60.6],[-172.9,60.6],[-172.9,60.5],[-172.7,60.5]],[[-169.7,52.8],[-169.9,52.8],[-170,52.8],[-170,52.9],[-169.8,52.9],[-169.7,52.9],[-169.7,52.8]],[[-170.7,52.6],[-170.8,52.5],[-170.8,52.6],[-170.7,52.7],[-170.6,52.7],[-170.6,52.6],[-170.7,52.6]],[[-172.5,52.3],[-172.6,52.3],[-172.5,52.4],[-172.4,52.4],[-172.3,52.3],[-172.5,52.3]],[[-176,52],[-176.1,52],[-176.2,52],[-176.2,52.1],[-176.1,52.1],[-176,52.1],[-176,52]],[[-177.1,51.7],[-177.2,51.7],[-177.4,51.7],[-177.5,51.7],[-177.6,51.7],[-177.7,51.7],[-177.3,51.8],[-177.2,51.8],[-177.2,51.9],[-177.1,51.9],[-177.1,51.8],[-177.1,51.7]],[[179.5,51.4],[179.3,51.4],[178.9,51.5],[178.7,51.6],[178.6,51.6],[178.7,51.7],[178.9,51.6],[179.1,51.5],[179.2,51.5],[179.3,51.4],[179.4,51.4],[179.5,51.4]],[[173.7,52.4],[173.6,52.4],[173.4,52.4],[173.5,52.5],[173.7,52.5],[173.8,52.5],[173.7,52.4]],[[-135,57.4],[-134.9,57.2],[-134.8,57.2],[-134.8,57.1],[-134.7,56.8],[-134.6,56.8],[-134.6,56.7],[-134.6,56.6],[-134.7,56.6],[-134.7,56.5],[-134.6,56.4],[-134.6,56.3],[-134.7,56.2],[-134.8,56.2],[-134.8,56.3],[-134.9,56.5],[-135,56.5],[-135,56.6],[-134.9,56.6],[-134.9,56.7],[-135,56.7],[-135.1,56.7],[-135.2,56.7],[-135.1,56.8],[-135.2,56.8],[-135.3,56.8],[-135.3,56.9],[-135.2,57],[-135.3,57],[-135.3,57.1],[-135.4,57.2],[-135.5,57.2],[-135.6,57.1],[-135.7,57],[-135.8,57],[-135.8,57.1],[-135.8,57.2],[-135.8,57.3],[-135.7,57.3],[-135.6,57.4],[-135.5,57.5],[-135.4,57.5],[-135.3,57.5],[-135.1,57.4],[-135,57.4]],[[-134.7,58.2],[-134.4,58.1],[-134.2,58.1],[-134.1,58],[-134,57.9],[-133.9,57.8],[-133.9,57.7],[-133.8,57.6],[-133.9,57.7],[-134,57.8],[-134.1,57.8],[-134.1,57.9],[-134.2,58],[-134.3,58],[-134.3,57.9],[-134.1,57.7],[-134,57.6],[-133.9,57.6],[-133.9,57.5],[-134,57.5],[-133.9,57.4],[-133.9,57.3],[-134.1,57.3],[-134.3,57.1],[-134.4,57.1],[-134.5,57],[-134.6,57.1],[-134.6,57.2],[-134.5,57.4],[-134.5,57.5],[-134.6,57.6],[-134.7,57.6],[-134.7,57.7],[-134.8,58],[-134.8,58.1],[-134.9,58.2],[-134.9,58.3],[-134.9,58.4],[-134.8,58.3],[-134.7,58.2]],[[-135.7,58.2],[-135.6,58.1],[-135.7,58],[-135.6,58],[-135.4,58.1],[-135.3,58.1],[-135.2,58.1],[-135,58.1],[-135,58],[-134.9,58],[-135,57.8],[-135.1,57.8],[-135.2,57.8],[-135.3,57.8],[-135.2,57.7],[-135,57.7],[-134.9,57.6],[-134.9,57.5],[-135.1,57.5],[-135.2,57.6],[-135.5,57.7],[-135.6,57.7],[-135.6,57.6],[-135.6,57.5],[-135.7,57.4],[-135.9,57.4],[-136,57.5],[-136.1,57.7],[-136.4,57.8],[-136.5,57.9],[-136.6,58],[-136.5,58.1],[-136.4,58.1],[-136.3,58.2],[-136.2,58.2],[-136.1,58.1],[-136.1,58.2],[-136,58.2],[-135.9,58.2],[-135.8,58.3],[-135.7,58.2]],[[-133.6,56.3],[-133.4,56.3],[-133.2,56.3],[-133.1,56.3],[-133.1,56.2],[-133.1,56.1],[-132.8,56],[-132.6,55.9],[-132.5,55.8],[-132.4,55.7],[-132.3,55.6],[-132.2,55.5],[-132.3,55.5],[-132.5,55.6],[-132.5,55.5],[-132.6,55.5],[-132.4,55.5],[-132.3,55.4],[-132.2,55.4],[-132.2,55.3],[-132.2,55.2],[-132,55.2],[-132,55],[-132,54.9],[-132,54.8],[-132,54.7],[-132.1,54.7],[-132.2,54.7],[-132.3,54.8],[-132.3,54.9],[-132.4,54.9],[-132.5,54.9],[-132.5,55],[-132.6,55],[-132.6,55.1],[-132.7,55.1],[-132.7,55],[-132.8,55],[-132.9,55.2],[-133.1,55.3],[-133.1,55.4],[-133,55.4],[-133.1,55.5],[-133,55.6],[-133.1,55.6],[-133.2,55.6],[-133.3,55.6],[-133.3,55.7],[-133.4,55.7],[-133.5,55.7],[-133.6,55.7],[-133.7,55.8],[-133.6,55.8],[-133.5,55.8],[-133.4,55.8],[-133.3,55.8],[-133.3,55.9],[-133.2,55.9],[-133.3,56],[-133.4,56],[-133.5,56],[-133.7,55.9],[-133.7,56],[-133.8,56],[-133.6,56.1],[-133.5,56.1],[-133.5,56.2],[-133.6,56.2],[-133.6,56.3]],[[-134,56.8],[-133.9,56.8],[-133.8,56.8],[-133.8,56.7],[-133.7,56.6],[-133.8,56.6],[-133.9,56.6],[-133.9,56.5],[-133.9,56.4],[-133.9,56.3],[-133.9,56.2],[-133.9,56.1],[-134,56.1],[-134.1,56.1],[-134.2,56.1],[-134.2,56.2],[-134.2,56.4],[-134.1,56.5],[-134.3,56.6],[-134.4,56.7],[-134.4,56.8],[-134.3,56.9],[-134.1,56.9],[-134,56.9],[-134,56.8]],[[-152.4,58.4],[-152.3,58.4],[-152.2,58.4],[-152.1,58.4],[-152.1,58.3],[-152,58.3],[-152,58.2],[-152.1,58.2],[-152.2,58.2],[-152.3,58.3],[-152.3,58.2],[-152.3,58.1],[-152.4,58.1],[-152.5,58.1],[-152.6,58.1],[-152.6,58.2],[-152.6,58.1],[-152.7,58.1],[-152.8,58],[-152.9,58],[-153,58],[-153.3,58.1],[-153.4,58.1],[-153.1,58.2],[-153,58.3],[-152.9,58.3],[-152.8,58.3],[-152.8,58.4],[-152.7,58.5],[-152.6,58.4],[-152.5,58.4],[-152.4,58.4]],[[-168,53.3],[-168.3,53.2],[-168.4,53.2],[-168.4,53.1],[-168.5,53],[-168.6,53],[-168.7,53],[-169.1,52.8],[-169.1,52.9],[-169,52.9],[-168.9,53],[-168.8,53],[-168.8,53.1],[-168.8,53.2],[-168.7,53.2],[-168.6,53.3],[-168.4,53.3],[-168.4,53.4],[-168.4,53.5],[-168.3,53.5],[-168.2,53.5],[-168.1,53.6],[-168,53.6],[-167.8,53.5],[-167.8,53.4],[-167.9,53.4],[-168,53.3]],[[-166.6,53.9],[-166.5,53.9],[-166.4,53.9],[-166.4,54],[-166.3,54],[-166.2,53.9],[-166.3,53.9],[-166.5,53.8],[-166.5,53.7],[-166.6,53.7],[-166.4,53.7],[-166.3,53.7],[-166.4,53.7],[-166.5,53.6],[-166.7,53.5],[-166.8,53.5],[-166.9,53.5],[-167,53.4],[-167.2,53.4],[-167.3,53.4],[-167.3,53.3],[-167.4,53.3],[-167.5,53.3],[-167.6,53.3],[-167.7,53.3],[-167.8,53.3],[-167.7,53.4],[-167.6,53.4],[-167.5,53.4],[-167.4,53.4],[-167.2,53.5],[-167.1,53.5],[-167.1,53.6],[-167,53.7],[-166.9,53.7],[-166.8,53.6],[-166.8,53.7],[-166.7,53.7],[-166.8,53.7],[-166.9,53.8],[-167,53.8],[-167.1,53.8],[-167.1,53.9],[-167,53.9],[-167,54],[-166.8,54],[-166.7,54],[-166.6,54],[-166.6,53.9]],[[-173.6,52.1],[-173.4,52.1],[-173.1,52.1],[-173,52.1],[-173.2,52.1],[-173.4,52],[-173.5,52],[-173.7,52.1],[-173.8,52],[-173.9,52.1],[-174,52.1],[-173.9,52.1],[-173.8,52.1],[-173.7,52.1],[-173.6,52.1]],[[-174.7,52],[-175.2,52],[-175.3,52],[-175.2,52],[-175.1,52],[-174.9,52.1],[-174.7,52.1],[-174.5,52.2],[-174.3,52.2],[-174.3,52.3],[-174.4,52.3],[-174.3,52.4],[-174.2,52.4],[-174,52.4],[-174,52.3],[-174.1,52.2],[-174.2,52.2],[-174.1,52.1],[-174.3,52.1],[-174.7,52]],[[-176.6,51.9],[-176.6,51.8],[-176.5,51.8],[-176.4,51.8],[-176.5,51.7],[-176.6,51.7],[-176.8,51.6],[-176.8,51.7],[-177,51.6],[-176.9,51.8],[-176.8,51.8],[-176.7,51.8],[-176.7,51.9],[-176.7,52],[-176.6,52],[-176.6,51.9]],[[-177.9,51.7],[-177.9,51.6],[-178.1,51.7],[-178,51.7],[-178,51.8],[-178.2,51.8],[-178.2,51.9],[-178.1,51.9],[-178,51.9],[-177.9,51.9],[-177.8,51.8],[-177.6,51.8],[-177.7,51.8],[-177.8,51.8],[-177.8,51.7],[-177.9,51.7]],[[179.7,51.9],[179.6,51.9],[179.5,51.9],[179.5,52],[179.6,52],[179.8,52],[179.7,51.9]],[[177.4,51.9],[177.3,51.8],[177.3,51.9],[177.2,51.9],[177.4,52],[177.5,52],[177.6,52.1],[177.7,52.1],[177.6,52],[177.6,51.9],[177.4,51.9]],[[172.8,53],[173,53],[173.1,53],[173.2,52.9],[173.4,52.9],[173.4,52.8],[173.3,52.8],[173.2,52.8],[173.1,52.8],[172.9,52.8],[172.8,52.8],[172.7,52.9],[172.6,52.9],[172.5,52.9],[172.7,53],[172.8,53]],[[-155.6,19],[-155.7,19],[-155.9,19.1],[-155.9,19.4],[-156,19.6],[-156,19.7],[-156,19.8],[-155.9,19.9],[-155.8,20],[-155.9,20.2],[-155.9,20.3],[-155.8,20.3],[-155.6,20.2],[-155.2,20],[-155.1,19.9],[-155.1,19.7],[-155,19.7],[-155,19.6],[-154.8,19.6],[-154.8,19.5],[-154.9,19.5],[-155.1,19.3],[-155.3,19.3],[-155.5,19.1],[-155.6,19]],[[-157.2,21.2],[-157,21.2],[-156.9,21.2],[-156.7,21.2],[-156.7,21.1],[-156.9,21.1],[-157,21.1],[-157.3,21.1],[-157.3,21.2],[-157.2,21.2]],[[-156.5,20.9],[-156.4,20.9],[-156.3,21],[-156.1,20.9],[-156.1,20.8],[-156,20.8],[-156,20.7],[-156.1,20.6],[-156.2,20.6],[-156.3,20.6],[-156.4,20.6],[-156.4,20.7],[-156.5,20.8],[-156.6,20.8],[-156.7,20.9],[-156.7,21],[-156.6,21],[-156.5,21],[-156.5,20.9]],[[-157.8,21.5],[-157.7,21.5],[-157.7,21.4],[-157.7,21.3],[-157.6,21.3],[-157.7,21.3],[-157.8,21.3],[-157.9,21.3],[-158,21.3],[-158,21.4],[-158,21.3],[-158.1,21.3],[-158.1,21.4],[-158.2,21.5],[-158.3,21.6],[-158.1,21.6],[-158,21.7],[-157.9,21.6],[-157.9,21.5],[-157.8,21.5]],[[-159.4,21.9],[-159.5,21.9],[-159.6,21.9],[-159.6,22],[-159.7,22],[-159.8,22],[-159.7,22.1],[-159.6,22.2],[-159.4,22.2],[-159.3,22.2],[-159.3,22.1],[-159.3,22],[-159.4,21.9]],[[-160.2,21.8],[-160.2,21.9],[-160.1,22],[-160,22],[-160.1,22],[-160.1,21.9],[-160.2,21.9],[-160.2,21.8]],[[-156.8,20.8],[-156.9,20.7],[-157,20.8],[-157,20.9],[-156.9,20.9],[-156.8,20.9],[-156.8,20.8]],[[-74.7,45],[-74.4,45],[-74,45],[-73.6,45],[-73.2,45],[-72.8,45],[-72.3,45],[-71.9,45],[-71.5,45],[-71.4,45.2],[-71.3,45.3],[-71.2,45.3],[-71.1,45.3],[-71,45.3],[-70.9,45.3],[-70.8,45.3],[-70.8,45.4],[-70.7,45.4],[-70.7,45.5],[-70.7,45.6],[-70.6,45.6],[-70.5,45.7],[-70.4,45.7],[-70.4,45.8],[-70.3,45.9],[-70.3,46],[-70.3,46.1],[-70.3,46.2],[-70.2,46.3],[-70.1,46.4],[-70,46.6],[-70,46.7],[-69.9,46.8],[-69.7,47],[-69.6,47.1],[-69.5,47.2],[-69.4,47.4],[-69.3,47.4],[-69.2,47.5],[-69.1,47.4],[-69.1,47.3],[-69,47.3],[-69,47.2],[-68.9,47.2],[-68.8,47.2],[-68.7,47.3],[-68.5,47.3],[-68.4,47.3],[-68.3,47.4],[-68.2,47.3],[-68.1,47.3],[-67.9,47.2],[-67.8,47.1],[-67.8,46.9],[-67.8,46.8],[-67.8,46.6],[-67.8,46.5],[-67.8,46.3],[-67.8,46.2],[-67.8,46],[-67.8,45.9],[-67.8,45.8],[-67.8,45.7],[-67.7,45.7],[-67.7,45.6],[-67.6,45.6],[-67.5,45.6],[-67.4,45.6],[-67.4,45.5],[-67.5,45.5],[-67.5,45.4],[-67.4,45.4],[-67.4,45.3],[-67.5,45.3],[-67.5,45.2],[-67.4,45.2],[-67.3,45.2],[-67.2,45.2],[-67.1,45.2],[-67.1,45.1],[-67.1,45],[-67.1,44.9],[-67,44.9],[-67,44.8],[-67.2,44.7],[-67.4,44.7],[-67.5,44.7],[-67.6,44.6],[-67.7,44.6],[-67.8,44.6],[-67.9,44.5],[-68,44.5],[-68,44.4],[-68.1,44.4],[-68.1,44.5],[-68.2,44.5],[-68.3,44.5],[-68.4,44.4],[-68.4,44.5],[-68.5,44.4],[-68.5,44.3],[-68.6,44.3],[-68.7,44.3],[-68.8,44.3],[-68.8,44.4],[-68.7,44.4],[-68.7,44.5],[-68.8,44.4],[-68.8,44.5],[-68.8,44.6],[-68.8,44.5],[-69,44.4],[-69,44.3],[-69.1,44.2],[-69.1,44.1],[-69.1,44],[-69.2,44],[-69.3,44],[-69.4,44],[-69.5,43.9],[-69.5,44],[-69.6,44],[-69.6,43.9],[-69.7,44],[-69.7,43.9],[-69.8,43.9],[-69.8,43.8],[-69.9,43.8],[-70,43.8],[-70,43.9],[-70.1,43.8],[-70.2,43.8],[-70.3,43.7],[-70.2,43.7],[-70.2,43.6],[-70.4,43.5],[-70.5,43.3],[-70.6,43.1],[-70.7,43.1],[-70.8,42.9],[-70.8,42.8],[-70.8,42.7],[-70.7,42.7],[-70.6,42.7],[-70.6,42.6],[-70.7,42.6],[-70.8,42.6],[-70.9,42.5],[-70.9,42.4],[-71,42.3],[-70.8,42.3],[-70.7,42.2],[-70.6,42],[-70.7,42],[-70.5,41.9],[-70.5,41.8],[-70.4,41.8],[-70.3,41.7],[-70.1,41.8],[-70,41.8],[-70,41.9],[-70.1,42],[-70.2,42.1],[-70.2,42],[-70.2,42.1],[-70.1,42.1],[-70,42],[-69.9,41.8],[-69.9,41.7],[-70,41.7],[-70.1,41.7],[-70.4,41.6],[-70.5,41.6],[-70.7,41.5],[-70.7,41.6],[-70.7,41.7],[-71,41.5],[-71.1,41.5],[-71.2,41.5],[-71.2,41.6],[-71.1,41.7],[-71.2,41.7],[-71.3,41.7],[-71.3,41.8],[-71.4,41.8],[-71.4,41.7],[-71.4,41.6],[-71.4,41.5],[-71.5,41.4],[-71.8,41.3],[-71.9,41.3],[-72.1,41.3],[-72.3,41.3],[-72.4,41.3],[-72.5,41.3],[-72.8,41.3],[-72.9,41.3],[-73,41.2],[-73.2,41.2],[-73.6,41],[-73.7,41],[-73.8,40.9],[-73.9,40.8],[-74,40.8],[-73.9,40.9],[-73.9,41.1],[-73.9,41.2],[-74,41.2],[-73.9,41.1],[-73.9,41],[-73.9,40.9],[-74,40.8],[-74.1,40.7],[-74.2,40.7],[-74.2,40.6],[-74.3,40.5],[-74.2,40.5],[-74.1,40.4],[-74,40.5],[-74,40.4],[-74,40.3],[-74,40.2],[-74,40.1],[-74,39.9],[-74.1,39.8],[-74.1,40],[-74.1,39.9],[-74.2,39.7],[-74.3,39.6],[-74.3,39.5],[-74.4,39.5],[-74.4,39.4],[-74.5,39.3],[-74.6,39.3],[-74.6,39.2],[-74.8,39],[-74.9,38.9],[-75,38.9],[-74.9,39],[-74.9,39.1],[-75,39.2],[-75.1,39.2],[-75.2,39.3],[-75.4,39.3],[-75.5,39.5],[-75.5,39.6],[-75.5,39.7],[-75.4,39.8],[-75.2,39.9],[-75.1,39.9],[-75.1,40],[-75.2,39.9],[-75.3,39.9],[-75.4,39.8],[-75.5,39.8],[-75.5,39.7],[-75.6,39.6],[-75.6,39.5],[-75.5,39.4],[-75.4,39.3],[-75.4,39.1],[-75.3,39],[-75.2,38.8],[-75.1,38.8],[-75.1,38.7],[-75.1,38.6],[-75.2,38.6],[-75.1,38.6],[-75,38.5],[-75,38.4],[-75.1,38.4],[-75.1,38.3],[-75.2,38.3],[-75.2,38.2],[-75.3,38.1],[-75.4,38.1],[-75.6,37.6],[-75.6,37.5],[-75.7,37.5],[-75.8,37.5],[-75.8,37.4],[-75.9,37.3],[-75.9,37.2],[-76,37.2],[-76,37.3],[-76,37.4],[-75.9,37.6],[-75.8,37.8],[-75.7,37.8],[-75.7,38],[-75.9,38],[-75.8,38],[-75.8,38.1],[-75.9,38.1],[-75.9,38.2],[-75.9,38.3],[-75.9,38.4],[-75.9,38.3],[-76,38.3],[-76.1,38.3],[-76.2,38.4],[-76.3,38.4],[-76.3,38.5],[-76.3,38.6],[-76.2,38.6],[-76.1,38.6],[-76,38.6],[-76.1,38.6],[-76.2,38.7],[-76.2,38.8],[-76.3,38.8],[-76.3,38.7],[-76.3,38.8],[-76.2,38.8],[-76.2,38.9],[-76.3,38.9],[-76.3,39],[-76.2,39],[-76.1,39.1],[-76.2,39.1],[-76.2,39.2],[-76.2,39.3],[-76.1,39.4],[-76,39.4],[-75.9,39.4],[-76,39.4],[-76,39.5],[-75.9,39.5],[-76,39.5],[-76,39.6],[-76.1,39.6],[-76.1,39.5],[-76.1,39.4],[-76.2,39.4],[-76.3,39.4],[-76.3,39.3],[-76.3,39.4],[-76.4,39.3],[-76.4,39.2],[-76.6,39.3],[-76.5,39.2],[-76.4,39.1],[-76.5,39],[-76.5,39.1],[-76.6,39.1],[-76.5,39],[-76.5,38.9],[-76.5,38.8],[-76.5,38.7],[-76.5,38.5],[-76.4,38.4],[-76.5,38.4],[-76.6,38.4],[-76.6,38.5],[-76.7,38.6],[-76.7,38.5],[-76.6,38.5],[-76.4,38.3],[-76.4,38.2],[-76.3,38.1],[-76.4,38.1],[-76.5,38.2],[-76.6,38.2],[-76.8,38.3],[-76.9,38.4],[-76.9,38.3],[-77,38.4],[-77.1,38.4],[-77.2,38.4],[-77.2,38.5],[-77.1,38.6],[-77.1,38.7],[-77,38.8],[-77,38.9],[-77,38.8],[-77.1,38.7],[-77.2,38.7],[-77.3,38.6],[-77.3,38.5],[-77.3,38.4],[-77.2,38.3],[-77.1,38.4],[-77,38.4],[-76.9,38.2],[-76.6,38.1],[-76.5,38.1],[-76.5,38],[-76.4,38],[-76.3,37.9],[-76.3,37.8],[-76.3,37.7],[-76.4,37.7],[-76.5,37.7],[-76.8,37.9],[-76.8,38],[-76.9,38.1],[-77.1,38.2],[-76.9,38],[-76.8,37.9],[-76.7,37.8],[-76.6,37.8],[-76.5,37.7],[-76.5,37.6],[-76.3,37.6],[-76.4,37.5],[-76.3,37.5],[-76.3,37.4],[-76.4,37.4],[-76.4,37.3],[-76.5,37.3],[-76.8,37.5],[-76.7,37.4],[-76.6,37.3],[-76.5,37.2],[-76.4,37.2],[-76.3,37.1],[-76.3,37],[-76.4,37],[-76.5,37],[-76.5,37.1],[-76.6,37.1],[-76.6,37.2],[-76.7,37.2],[-77,37.3],[-77.3,37.3],[-77.2,37.3],[-77,37.3],[-76.9,37.2],[-76.8,37.2],[-76.7,37.2],[-76.6,37],[-76.5,37],[-76.5,36.9],[-76.4,36.9],[-76.2,37],[-76.1,36.9],[-76,36.9],[-75.9,36.8],[-75.9,36.7],[-75.8,36.2],[-75.6,35.9],[-75.5,35.8],[-75.6,35.9],[-75.7,36.1],[-75.8,36.3],[-75.9,36.6],[-75.9,36.7],[-76,36.6],[-76,36.5],[-76,36.4],[-75.9,36.4],[-75.9,36.3],[-75.8,36.1],[-75.9,36.2],[-76,36.2],[-76.1,36.2],[-76.1,36.3],[-76.1,36.2],[-76.1,36.1],[-76.2,36.2],[-76.3,36.2],[-76.2,36.1],[-76.3,36.1],[-76.4,36.1],[-76.5,36],[-76.6,36],[-76.7,36.1],[-76.7,36.2],[-76.7,36.1],[-76.7,36],[-76.6,35.9],[-76.5,36],[-76.4,36],[-76.3,36],[-76.2,36],[-76.1,36],[-76.1,35.9],[-76.1,35.8],[-76.1,35.7],[-76,35.7],[-76,35.9],[-75.9,36],[-75.8,36],[-75.8,35.9],[-75.8,35.8],[-75.7,35.8],[-75.8,35.6],[-76,35.5],[-76.1,35.4],[-76.2,35.4],[-76.3,35.4],[-76.4,35.4],[-76.5,35.4],[-76.5,35.5],[-76.6,35.5],[-76.7,35.4],[-76.9,35.5],[-77,35.5],[-76.6,35.3],[-76.5,35.3],[-76.6,35.2],[-76.6,35.1],[-76.8,35],[-76.9,35],[-77.1,35.2],[-77,35],[-76.9,35],[-76.7,34.9],[-76.5,35],[-76.4,34.9],[-76.4,34.8],[-76.5,34.8],[-76.6,34.8],[-76.7,34.8],[-76.7,34.7],[-76.8,34.7],[-76.9,34.7],[-77,34.7],[-77.1,34.7],[-77.3,34.6],[-77.4,34.6],[-77.4,34.7],[-77.4,34.6],[-77.4,34.5],[-77.5,34.5],[-77.7,34.4],[-77.7,34.3],[-77.8,34.3],[-77.9,34.1],[-77.9,33.9],[-77.9,34],[-77.9,34.1],[-78,34.2],[-78,34],[-78,33.9],[-78.4,33.9],[-78.6,33.9],[-78.8,33.7],[-78.9,33.7],[-79.1,33.4],[-79.2,33.2],[-79.2,33.3],[-79.2,33.4],[-79.3,33.3],[-79.2,33.2],[-79.3,33.1],[-79.4,33],[-79.5,33],[-79.6,33],[-79.6,32.9],[-79.7,32.8],[-79.8,32.8],[-79.9,32.8],[-79.9,32.7],[-80,32.6],[-80.1,32.6],[-80.2,32.6],[-80.3,32.5],[-80.4,32.5],[-80.5,32.5],[-80.6,32.5],[-80.5,32.5],[-80.5,32.4],[-80.5,32.3],[-80.6,32.3],[-80.6,32.4],[-80.7,32.4],[-80.7,32.3],[-80.8,32.4],[-80.8,32.3],[-80.7,32.3],[-80.7,32.2],[-80.8,32.1],[-80.9,32.1],[-80.9,32],[-80.9,31.9],[-81,31.9],[-81.1,31.9],[-81.1,31.8],[-81.2,31.7],[-81.2,31.6],[-81.3,31.5],[-81.2,31.5],[-81.3,31.4],[-81.4,31.4],[-81.4,31.3],[-81.3,31.3],[-81.4,31.2],[-81.5,31.1],[-81.5,31],[-81.5,30.9],[-81.5,30.8],[-81.5,30.7],[-81.5,30.6],[-81.4,30.3],[-81.3,30.1],[-81.3,29.8],[-81.1,29.5],[-80.9,29],[-80.6,28.6],[-80.5,28.5],[-80.6,28.4],[-80.6,28.3],[-80.6,28.2],[-80.5,28.1],[-80.5,27.9],[-80.6,28.2],[-80.6,28.3],[-80.6,28.5],[-80.7,28.5],[-80.7,28.4],[-80.7,28.3],[-80.7,28.5],[-80.7,28.6],[-80.8,28.6],[-80.8,28.7],[-80.8,28.8],[-80.8,28.6],[-80.7,28.4],[-80.7,28.3],[-80.6,28.2],[-80.2,27.2],[-80.1,27.1],[-80.1,27],[-80,26.8],[-80,26.6],[-80.1,26.1],[-80.1,25.8],[-80.1,25.9],[-80.2,25.9],[-80.2,25.7],[-80.3,25.6],[-80.3,25.4],[-80.4,25.3],[-80.5,25.2],[-80.6,25.2],[-80.7,25.2],[-80.9,25.2],[-81,25.1],[-81.1,25.1],[-81.2,25.2],[-81.2,25.3],[-81.1,25.3],[-81,25.2],[-80.9,25.3],[-81,25.3],[-81.1,25.3],[-81.1,25.4],[-81.2,25.6],[-81.3,25.7],[-81.4,25.8],[-81.6,25.9],[-81.7,26],[-81.8,26.1],[-81.9,26.4],[-81.9,26.5],[-82,26.5],[-81.9,26.6],[-81.8,26.7],[-81.9,26.7],[-81.9,26.6],[-82,26.6],[-82,26.5],[-82,26.6],[-82.1,26.7],[-82.1,26.9],[-82,27],[-82.1,27],[-82.2,26.9],[-82.2,26.8],[-82.3,26.9],[-82.4,26.9],[-82.4,27.1],[-82.6,27.4],[-82.7,27.4],[-82.7,27.5],[-82.6,27.5],[-82.5,27.7],[-82.4,27.8],[-82.4,27.9],[-82.5,27.9],[-82.6,28],[-82.7,28],[-82.6,27.9],[-82.6,27.8],[-82.6,27.7],[-82.7,27.7],[-82.8,27.7],[-82.8,27.8],[-82.7,28.2],[-82.7,28.5],[-82.7,28.8],[-82.6,28.8],[-82.7,28.9],[-82.8,29.1],[-83.3,29.5],[-83.7,29.9],[-84,30.1],[-84.3,30.1],[-84.4,30],[-84.4,29.9],[-84.5,29.9],[-84.8,29.8],[-84.9,29.8],[-85,29.7],[-85.2,29.7],[-85.3,29.7],[-85.4,29.7],[-85.4,29.8],[-85.3,29.7],[-85.3,29.8],[-85.4,29.9],[-85.5,30],[-85.7,30.1],[-85.6,30.1],[-85.7,30.2],[-85.6,30.2],[-85.6,30.3],[-85.7,30.3],[-85.7,30.2],[-85.8,30.2],[-85.9,30.2],[-86.2,30.3],[-86.5,30.4],[-86.2,30.4],[-86.1,30.4],[-86.2,30.5],[-86.3,30.5],[-86.4,30.5],[-86.5,30.5],[-86.6,30.4],[-86.7,30.4],[-87,30.4],[-87.2,30.3],[-87.2,30.4],[-87.1,30.4],[-87,30.4],[-87,30.5],[-87,30.6],[-87.1,30.5],[-87.2,30.5],[-87.3,30.4],[-87.3,30.3],[-87.5,30.3],[-87.4,30.4],[-87.5,30.4],[-87.6,30.3],[-88,30.2],[-88,30.3],[-87.9,30.3],[-87.8,30.3],[-87.9,30.4],[-87.9,30.5],[-87.9,30.6],[-88,30.7],[-88.1,30.6],[-88.1,30.4],[-88.2,30.4],[-88.4,30.4],[-88.7,30.4],[-88.8,30.4],[-88.9,30.4],[-89.1,30.4],[-89.2,30.3],[-89.3,30.3],[-89.4,30.2],[-89.6,30.2],[-90,30.3],[-90,30.4],[-90.1,30.4],[-90.2,30.4],[-90.3,30.3],[-90.4,30.1],[-90.3,30.1],[-90.2,30],[-90,30.1],[-89.9,30.1],[-89.8,30.1],[-89.7,30.2],[-89.7,30.1],[-89.8,30],[-89.7,29.9],[-89.6,29.9],[-89.6,30],[-89.5,30.1],[-89.4,30],[-89.4,29.9],[-89.4,29.8],[-89.5,29.8],[-89.6,29.7],[-89.7,29.7],[-89.7,29.6],[-89.7,29.5],[-89.6,29.5],[-89.5,29.4],[-89.2,29.3],[-89.1,29.2],[-89,29.2],[-89,29.1],[-89.1,29.1],[-89.1,29],[-89.2,29],[-89.2,29.1],[-89.3,29],[-89.4,29],[-89.4,29.1],[-89.4,29.2],[-89.5,29.2],[-89.6,29.3],[-89.7,29.3],[-89.8,29.3],[-89.8,29.4],[-89.9,29.5],[-90.2,29.5],[-90.1,29.5],[-90.1,29.4],[-90.1,29.3],[-90.1,29.2],[-90.1,29.1],[-90.2,29.1],[-90.3,29.3],[-90.4,29.3],[-90.5,29.3],[-90.6,29.3],[-90.7,29.1],[-90.8,29.1],[-91,29.2],[-91.3,29.3],[-91.2,29.3],[-91.2,29.4],[-91.2,29.5],[-91.3,29.5],[-91.2,29.6],[-91.3,29.6],[-91.3,29.5],[-91.5,29.6],[-91.6,29.6],[-91.7,29.7],[-91.8,29.8],[-91.9,29.8],[-92,29.8],[-92.1,29.8],[-92.1,29.7],[-92.1,29.6],[-92.3,29.6],[-92.7,29.6],[-92.8,29.6],[-93,29.7],[-93.2,29.8],[-93.3,29.8],[-93.4,29.8],[-93.7,29.8],[-93.8,29.8],[-93.8,29.7],[-93.9,29.8],[-93.8,29.8],[-93.8,29.9],[-93.8,30],[-93.9,29.8],[-93.9,29.7],[-94.1,29.7],[-94.6,29.5],[-94.8,29.4],[-94.5,29.5],[-94.6,29.6],[-94.7,29.5],[-94.8,29.5],[-94.7,29.7],[-94.7,29.8],[-94.8,29.8],[-94.9,29.7],[-95,29.7],[-95,29.5],[-94.9,29.5],[-94.9,29.4],[-95,29.3],[-95.1,29.2],[-95.2,29.1],[-95.3,29],[-95.4,28.9],[-95.7,28.7],[-95.9,28.6],[-96,28.6],[-96.2,28.5],[-96.1,28.6],[-96,28.6],[-96.1,28.6],[-96.3,28.7],[-96.4,28.7],[-96.4,28.6],[-96.5,28.6],[-96.6,28.7],[-96.5,28.5],[-96.4,28.5],[-96.5,28.4],[-96.6,28.4],[-96.7,28.3],[-96.8,28.4],[-96.8,28.3],[-96.8,28.2],[-96.9,28.2],[-97,28.2],[-97.1,28.2],[-97.2,28.1],[-97.1,28.1],[-97,28.1],[-97.1,28],[-97.2,27.9],[-97.3,27.9],[-97.4,27.9],[-97.4,27.8],[-97.3,27.7],[-97.4,27.4],[-97.4,27.3],[-97.5,27.3],[-97.7,27.4],[-97.8,27.5],[-97.7,27.3],[-97.5,27.2],[-97.5,27.1],[-97.6,27],[-97.5,26.9],[-97.5,26.8],[-97.5,26.7],[-97.4,26.5],[-97.4,26.4],[-97.2,26.1],[-97.1,26.1],[-97.1,26],[-97.3,25.9],[-97.4,25.9],[-97.6,26],[-97.8,26],[-98.1,26.1],[-98.3,26.1],[-98.4,26.2],[-98.5,26.2],[-98.6,26.2],[-98.7,26.3],[-98.8,26.3],[-98.9,26.4],[-99,26.4],[-99.1,26.4],[-99.2,26.6],[-99.2,26.8],[-99.3,26.9],[-99.4,27],[-99.5,27.1],[-99.4,27.2],[-99.5,27.2],[-99.5,27.3],[-99.5,27.4],[-99.5,27.5],[-99.6,27.6],[-99.8,27.7],[-99.9,27.9],[-100,28],[-100.1,28.2],[-100.2,28.2],[-100.3,28.3],[-100.3,28.4],[-100.3,28.5],[-100.4,28.6],[-100.6,28.8],[-100.6,29],[-100.7,29.1],[-100.8,29.2],[-100.9,29.3],[-101,29.4],[-101,29.5],[-101.3,29.6],[-101.4,29.7],[-101.4,29.8],[-101.5,29.8],[-101.6,29.8],[-101.8,29.8],[-102,29.8],[-102.2,29.8],[-102.3,29.9],[-102.4,29.8],[-102.5,29.8],[-102.6,29.8],[-102.7,29.6],[-102.8,29.4],[-102.9,29.3],[-102.9,29.2],[-103,29.2],[-103,29.1],[-103.1,29],[-103.2,29],[-103.3,29],[-103.4,29.1],[-103.7,29.2],[-103.9,29.3],[-104,29.3],[-104.1,29.4],[-104.2,29.5],[-104.3,29.5],[-104.4,29.6],[-104.5,29.7],[-104.6,29.9],[-104.7,30],[-104.7,30.1],[-104.8,30.4],[-104.9,30.6],[-105,30.6],[-105.1,30.7],[-105.3,30.8],[-105.5,31],[-105.8,31.2],[-106,31.4],[-106.1,31.5],[-106.3,31.5],[-106.3,31.7],[-106.4,31.8],[-106.5,31.8],[-106.7,31.8],[-106.9,31.8],[-107.1,31.8],[-107.3,31.8],[-107.6,31.8],[-107.8,31.8],[-108,31.8],[-108.2,31.8],[-108.2,31.7],[-108.2,31.6],[-108.2,31.4],[-108.2,31.3],[-108.6,31.3],[-108.9,31.3],[-109.3,31.3],[-109.6,31.3],[-110,31.3],[-110.3,31.3],[-110.7,31.3],[-111,31.3],[-111.5,31.5],[-112,31.6],[-112.5,31.8],[-112.9,31.9],[-113.4,32.1],[-113.9,32.2],[-114.4,32.4],[-114.8,32.5],[-114.8,32.6],[-114.7,32.7],[-114.8,32.7],[-115.1,32.7],[-115.4,32.7],[-115.7,32.6],[-116,32.6],[-116.3,32.6],[-116.6,32.6],[-116.8,32.6],[-117.1,32.5],[-117.1,32.6],[-117.2,32.7],[-117.3,32.8],[-117.3,32.9],[-117.3,33.1],[-117.5,33.3],[-117.8,33.5],[-118,33.6],[-118.1,33.7],[-118.2,33.8],[-118.3,33.8],[-118.3,33.7],[-118.4,33.7],[-118.4,33.9],[-118.5,34],[-118.6,34],[-118.8,34],[-119.1,34.1],[-119.2,34.2],[-119.3,34.3],[-119.4,34.3],[-119.6,34.4],[-119.7,34.4],[-119.9,34.4],[-120.1,34.5],[-120.2,34.5],[-120.4,34.5],[-120.5,34.5],[-120.6,34.5],[-120.6,34.6],[-120.6,34.7],[-120.6,34.8],[-120.7,34.9],[-120.6,35.1],[-120.7,35.1],[-120.7,35.2],[-120.9,35.2],[-120.9,35.3],[-120.9,35.4],[-121,35.5],[-121.1,35.6],[-121.3,35.7],[-121.3,35.8],[-121.4,35.9],[-121.5,35.9],[-121.7,36.2],[-121.9,36.3],[-121.9,36.4],[-121.9,36.6],[-121.8,36.7],[-121.8,36.8],[-121.8,36.9],[-121.9,36.9],[-122.2,37],[-122.4,37.2],[-122.4,37.4],[-122.5,37.5],[-122.5,37.7],[-122.5,37.8],[-122.4,37.8],[-122.4,37.7],[-122.3,37.6],[-122.2,37.6],[-122.2,37.5],[-122.1,37.5],[-122.2,37.6],[-122.2,37.7],[-122.3,37.8],[-122.3,37.9],[-122.4,37.9],[-122.4,38],[-122.3,38],[-122.2,38],[-122.1,38.1],[-121.7,38],[-121.6,38.1],[-121.5,38.1],[-121.6,38.1],[-121.7,38.1],[-121.9,38.1],[-122,38.1],[-122.2,38.1],[-122.3,38.1],[-122.4,38.1],[-122.5,38.1],[-122.5,38],[-122.5,37.8],[-122.6,37.9],[-122.7,37.9],[-122.8,37.9],[-122.9,38],[-122.9,38.1],[-123,38],[-123,38.1],[-123,38.2],[-122.9,38.1],[-122.9,38.2],[-123,38.3],[-123.1,38.4],[-123.3,38.5],[-123.4,38.7],[-123.7,38.9],[-123.7,39.1],[-123.8,39.4],[-123.8,39.5],[-123.8,39.6],[-123.8,39.8],[-123.9,39.9],[-124.1,40.1],[-124.3,40.3],[-124.4,40.4],[-124.4,40.5],[-124.3,40.6],[-124.3,40.7],[-124.2,40.7],[-124.2,40.8],[-124.1,41],[-124.1,41.2],[-124.1,41.4],[-124.1,41.5],[-124.1,41.6],[-124.2,41.7],[-124.2,41.8],[-124.2,41.9],[-124.2,42],[-124.4,42.1],[-124.4,42.3],[-124.4,42.4],[-124.4,42.6],[-124.4,42.7],[-124.5,42.8],[-124.5,42.9],[-124.5,43],[-124.3,43.3],[-124.3,43.4],[-124.2,43.4],[-124.3,43.4],[-124.2,43.5],[-124.2,43.7],[-124.1,43.7],[-124.1,44.1],[-124.1,44.3],[-124,44.4],[-124.1,44.5],[-124,44.6],[-124.1,44.8],[-123.9,45.4],[-124,45.5],[-123.9,45.6],[-124,45.8],[-123.9,46.1],[-124,46.2],[-123.9,46.2],[-123.7,46.2],[-123.5,46.2],[-123.4,46.2],[-123.3,46.1],[-123.2,46.2],[-123.3,46.2],[-123.4,46.2],[-123.5,46.3],[-123.6,46.3],[-123.7,46.3],[-123.9,46.3],[-124,46.3],[-124.1,46.3],[-124,46.4],[-124.1,46.5],[-124,46.6],[-124,46.5],[-123.9,46.4],[-123.9,46.5],[-123.9,46.7],[-124,46.7],[-124.1,46.7],[-124.1,46.9],[-123.8,47],[-124,47],[-124.1,47],[-124.2,47],[-124.2,47.1],[-124.2,47.2],[-124.3,47.4],[-124.4,47.7],[-124.5,47.8],[-124.6,47.9],[-124.7,48],[-124.7,48.2],[-124.7,48.3],[-124.7,48.4],[-124.6,48.4],[-124.4,48.3],[-124.2,48.2],[-124.1,48.2],[-124,48.2],[-123.3,48.1],[-123.2,48.1],[-123.2,48.2],[-123.1,48.2],[-123,48.1],[-122.9,48.1],[-122.8,48.1],[-122.7,48],[-122.7,47.9],[-122.8,47.7],[-122.8,47.8],[-123.1,47.6],[-123.1,47.4],[-123.1,47.3],[-123,47.4],[-122.9,47.4],[-123,47.4],[-123.1,47.4],[-123.1,47.5],[-123,47.5],[-123,47.6],[-122.9,47.6],[-122.8,47.7],[-122.7,47.8],[-122.6,47.8],[-122.6,47.9],[-122.5,47.9],[-122.5,47.8],[-122.6,47.7],[-122.6,47.6],[-122.7,47.6],[-122.6,47.5],[-122.6,47.4],[-122.6,47.3],[-122.7,47.3],[-122.8,47.2],[-122.8,47.3],[-122.9,47.3],[-123,47.2],[-123,47.1],[-122.9,47.1],[-122.8,47.1],[-122.7,47.1],[-122.6,47.1],[-122.6,47.2],[-122.5,47.3],[-122.4,47.3],[-122.4,47.4],[-122.4,47.5],[-122.4,47.6],[-122.4,47.7],[-122.4,47.8],[-122.3,47.9],[-122.2,48],[-122.3,48],[-122.3,48.1],[-122.4,48.1],[-122.4,48.2],[-122.4,48.1],[-122.5,48.1],[-122.5,48.2],[-122.5,48.3],[-122.4,48.3],[-122.5,48.4],[-122.6,48.4],[-122.7,48.4],[-122.7,48.5],[-122.6,48.5],[-122.5,48.5],[-122.5,48.6],[-122.5,48.7],[-122.5,48.8],[-122.6,48.8],[-122.7,48.8],[-122.7,48.9],[-122.8,49],[-122.7,49],[-122.3,49],[-121.8,49],[-121.4,49],[-121,49],[-120.6,49],[-120.1,49],[-119.7,49],[-119.3,49],[-118.8,49],[-118.4,49],[-118,49],[-117.6,49],[-117.1,49],[-116.7,49],[-116.3,49],[-115.9,49],[-115.4,49],[-115,49],[-114.6,49],[-114.2,49],[-113.7,49],[-113.3,49],[-112.9,49],[-112.5,49],[-112,49],[-111.6,49],[-111.2,49],[-110.7,49],[-110.3,49],[-109.9,49],[-109.5,49],[-109,49],[-108.6,49],[-108.2,49],[-107.8,49],[-107.3,49],[-106.9,49],[-106.5,49],[-106.1,49],[-105.6,49],[-105.2,49],[-104.8,49],[-104.4,49],[-103.9,49],[-103.5,49],[-103.1,49],[-102.6,49],[-102.2,49],[-101.8,49],[-101.4,49],[-100.9,49],[-100.5,49],[-100.1,49],[-99.7,49],[-99.2,49],[-98.8,49],[-98.4,49],[-98,49],[-97.5,49],[-97.1,49],[-96.7,49],[-96.3,49],[-95.8,49],[-95.4,49],[-95.2,49],[-95.2,49.2],[-95.2,49.4],[-94.9,49.3],[-94.8,49.1],[-94.8,49],[-94.7,48.9],[-94.7,48.8],[-94.6,48.7],[-94.4,48.7],[-94.1,48.7],[-93.9,48.6],[-93.8,48.5],[-93.7,48.5],[-93.6,48.5],[-93.5,48.6],[-93.4,48.6],[-93.3,48.6],[-93.2,48.6],[-93.1,48.6],[-93,48.6],[-92.8,48.6],[-92.7,48.5],[-92.6,48.5],[-92.5,48.4],[-92.4,48.3],[-92.3,48.3],[-92.2,48.3],[-92,48.3],[-91.9,48.2],[-91.6,48.1],[-91.5,48.1],[-91.4,48.1],[-91.2,48.1],[-91,48.2],[-90.9,48.2],[-90.8,48.2],[-90.8,48.1],[-90.7,48.1],[-90.6,48.1],[-90.3,48.1],[-90.1,48.1],[-90,48.1],[-90,48],[-89.9,48],[-89.8,48],[-89.5,48],[-89.3,48],[-89.2,48],[-89.1,48.1],[-88.9,48.2],[-88.6,48.3],[-88.4,48.3],[-88.2,48.2],[-88,48.2],[-87.9,48.1],[-87.7,48.1],[-87.5,48],[-87.2,47.8],[-86.9,47.7],[-86.7,47.6],[-86.5,47.6],[-86.4,47.5],[-86.2,47.5],[-86,47.4],[-85.8,47.3],[-85.7,47.2],[-85.5,47.1],[-85.3,47.1],[-85.1,47],[-84.9,46.9],[-84.8,46.8],[-84.8,46.6],[-84.7,46.5],[-84.6,46.5],[-84.5,46.5],[-84.4,46.5],[-84.3,46.5],[-84.2,46.5],[-84.1,46.5],[-84.1,46.4],[-84.1,46.3],[-84.1,46.2],[-84,46.1],[-83.9,46.1],[-83.8,46.1],[-83.7,46.1],[-83.6,46.1],[-83.5,46.1],[-83.5,46],[-83.6,45.8],[-83.4,45.7],[-83.2,45.6],[-82.9,45.5],[-82.8,45.4],[-82.6,45.3],[-82.5,45.2],[-82.5,45.1],[-82.4,44.9],[-82.4,44.7],[-82.4,44.6],[-82.3,44.4],[-82.3,44.2],[-82.2,44],[-82.2,43.8],[-82.1,43.6],[-82.2,43.5],[-82.3,43.3],[-82.4,43.1],[-82.4,43],[-82.5,42.7],[-82.5,42.6],[-82.6,42.6],[-82.7,42.5],[-82.9,42.4],[-83,42.3],[-83.1,42.3],[-83.1,42.1],[-83.1,42],[-83,41.8],[-82.9,41.8],[-82.7,41.7],[-82.4,41.7],[-82.2,41.8],[-82,41.9],[-81.8,42],[-81.5,42.1],[-81.3,42.2],[-81,42.2],[-80.7,42.3],[-80.2,42.4],[-80,42.4],[-79.8,42.5],[-79.4,42.7],[-79.2,42.7],[-79,42.8],[-78.9,42.9],[-78.9,43],[-79,43],[-79,43.1],[-79.1,43.1],[-79.1,43.3],[-79.2,43.5],[-79,43.5],[-78.8,43.6],[-78.7,43.6],[-78.5,43.6],[-78.2,43.6],[-77.9,43.6],[-77.6,43.6],[-77.3,43.6],[-77.1,43.6],[-76.8,43.6],[-76.7,43.8],[-76.6,43.9],[-76.5,44.1],[-76.2,44.2],[-76.1,44.3],[-76,44.4],[-75.9,44.4],[-75.8,44.5],[-75.4,44.8],[-75.2,44.9],[-75,45],[-74.9,45],[-74.8,45],[-74.7,45]],[[-72.5,41],[-72.6,40.9],[-72.5,40.9],[-72.4,41],[-72.3,41],[-72.2,41],[-72.2,41.1],[-72.1,41],[-72,41],[-71.9,41.1],[-72.3,40.9],[-72.4,40.9],[-72.6,40.8],[-72.7,40.8],[-72.8,40.8],[-73.2,40.7],[-73.3,40.7],[-73.6,40.6],[-73.8,40.6],[-73.9,40.6],[-73.8,40.6],[-73.8,40.7],[-73.9,40.7],[-73.9,40.6],[-74,40.6],[-74,40.7],[-73.9,40.8],[-73.8,40.8],[-73.7,40.9],[-73.7,40.8],[-73.6,40.9],[-73.5,40.9],[-73.4,40.9],[-73.3,40.9],[-73.2,40.9],[-73.1,41],[-73,41],[-72.8,41],[-72.6,41],[-72.5,41],[-72.4,41.1],[-72.3,41.2],[-72.4,41],[-72.5,41]],[[-68.2,44.3],[-68.3,44.3],[-68.3,44.2],[-68.4,44.3],[-68.4,44.4],[-68.3,44.4],[-68.3,44.5],[-68.2,44.4],[-68.2,44.3]],[[-74.2,40.5],[-74.2,40.6],[-74.1,40.7],[-74.1,40.6],[-74.1,40.5],[-74.2,40.5]],[[-70.5,41.4],[-70.8,41.3],[-70.8,41.4],[-70.7,41.4],[-70.6,41.5],[-70.5,41.4]],[[-70,41.3],[-70.1,41.2],[-70.2,41.3],[-70.1,41.3],[-70,41.4],[-70,41.3]],[[-75.5,35.2],[-75.7,35.2],[-75.5,35.3],[-75.5,35.5],[-75.5,35.6],[-75.5,35.7],[-75.5,35.8],[-75.5,35.7],[-75.5,35.6],[-75.5,35.4],[-75.5,35.3],[-75.5,35.2]],[[-76.5,34.6],[-76.4,34.8],[-76.3,34.9],[-76.2,34.9],[-76.4,34.8],[-76.5,34.6]],[[-82.1,26.6],[-82.1,26.5],[-82.1,26.6],[-82.2,26.7],[-82.1,26.7],[-82.1,26.6]],[[-80.4,25.1],[-80.6,25],[-80.5,25.1],[-80.5,25.2],[-80.4,25.2],[-80.4,25.3],[-80.3,25.3],[-80.4,25.1]],[[-97,27.9],[-97,28],[-96.9,28.1],[-96.8,28.1],[-96.9,28],[-97,27.9]],[[-96.8,28.2],[-96.8,28.1],[-96.8,28.2],[-96.7,28.2],[-96.5,28.3],[-96.4,28.4],[-96.4,28.3],[-96.5,28.3],[-96.8,28.2]],[[-97.4,27.3],[-97.4,27.2],[-97.4,27.3],[-97.3,27.5],[-97.1,27.8],[-97.2,27.5],[-97.4,27.3]],[[-95,29.1],[-95.1,29.1],[-94.9,29.3],[-94.8,29.3],[-94.9,29.3],[-95,29.1]],[[-97.2,26.2],[-97.2,26.1],[-97.3,26.3],[-97.4,26.8],[-97.4,27.1],[-97.4,27.2],[-97.4,26.8],[-97.2,26.3],[-97.2,26.2]],[[-118.3,32.8],[-118.4,32.8],[-118.5,32.8],[-118.5,32.9],[-118.6,33],[-118.5,33],[-118.4,32.8],[-118.3,32.8]],[[-120,33.9],[-120.1,33.9],[-120.2,33.9],[-120.3,34],[-120.1,34],[-120,34],[-120,33.9]],[[-119.9,34.1],[-119.7,34],[-119.6,34.1],[-119.5,34],[-119.6,34],[-119.8,34],[-119.9,34],[-119.9,34.1]],[[-118.3,33.4],[-118.3,33.3],[-118.4,33.3],[-118.5,33.4],[-118.6,33.4],[-118.6,33.5],[-118.4,33.4],[-118.3,33.4]],[[-122.8,48.7],[-122.8,48.6],[-122.9,48.7],[-122.9,48.6],[-123,48.6],[-123,48.7],[-122.9,48.7],[-122.8,48.7]],[[-123,48.5],[-123.1,48.5],[-123.2,48.5],[-123.2,48.6],[-123.1,48.6],[-123,48.5]],[[-122.6,48.2],[-122.5,48],[-122.5,48.1],[-122.4,48],[-122.4,47.9],[-122.5,48],[-122.6,48],[-122.6,48.1],[-122.6,48.2],[-122.7,48.2],[-122.7,48.3],[-122.7,48.4],[-122.6,48.4],[-122.5,48.3],[-122.7,48.2],[-122.6,48.2]],[[-75.3,37.9],[-75.4,37.9],[-75.2,38.1],[-75.1,38.2],[-75.1,38.3],[-75.1,38.2],[-75.2,38.1],[-75.3,37.9]],[[-80.2,27.3],[-80.2,27.2],[-80.3,27.4],[-80.4,27.6],[-80.4,27.9],[-80.4,27.8],[-80.4,27.7],[-80.2,27.3]],[[-88.8,29.8],[-88.9,29.8],[-88.8,29.9],[-88.9,30.1],[-88.8,30],[-88.8,29.9],[-88.8,29.8]],[[-84.9,29.6],[-85,29.6],[-85.1,29.6],[-85,29.6],[-84.9,29.7],[-84.8,29.7],[-84.7,29.7],[-84.9,29.6]],[[-122.8,48.4],[-122.9,48.4],[-122.9,48.5],[-122.9,48.6],[-122.9,48.5],[-122.8,48.5],[-122.8,48.4]]],"kr":[[[126.6,37.8],[126.7,37.8],[126.7,37.9],[126.8,38],[126.9,38.1],[126.9,38.2],[127,38.2],[127.1,38.3],[127.2,38.3],[127.3,38.3],[127.5,38.3],[127.6,38.3],[127.7,38.3],[127.8,38.3],[127.9,38.3],[128,38.3],[128.1,38.3],[128.2,38.4],[128.3,38.5],[128.3,38.6],[128.4,38.6],[128.6,38.2],[128.9,37.9],[129.1,37.7],[129.3,37.3],[129.4,37.1],[129.4,36.9],[129.5,36.7],[129.4,36.6],[129.4,36.5],[129.4,36.4],[129.4,36.3],[129.4,36.2],[129.4,36.1],[129.4,36],[129.5,36],[129.6,36.1],[129.6,35.9],[129.5,35.7],[129.4,35.5],[129.3,35.3],[129.2,35.2],[129.1,35.1],[129,35.1],[128.8,35.1],[128.6,35.1],[128.5,35.1],[128.4,35],[128.4,34.9],[128.3,34.9],[128.2,34.9],[128.1,34.9],[128,35],[127.9,35],[127.7,35],[127.7,34.9],[127.6,34.9],[127.7,34.8],[127.7,34.7],[127.6,34.7],[127.6,34.8],[127.5,34.8],[127.4,34.8],[127.4,34.7],[127.5,34.6],[127.4,34.6],[127.4,34.5],[127.3,34.5],[127.2,34.5],[127.2,34.6],[127.3,34.7],[127.2,34.8],[127,34.6],[126.9,34.4],[126.8,34.5],[126.6,34.4],[126.6,34.3],[126.5,34.3],[126.5,34.4],[126.5,34.5],[126.3,34.6],[126.3,34.7],[126.4,34.7],[126.5,34.7],[126.5,34.8],[126.6,34.8],[126.5,34.8],[126.4,34.8],[126.4,34.9],[126.3,35],[126.3,35.2],[126.4,35.2],[126.4,35.3],[126.5,35.5],[126.6,35.5],[126.6,35.6],[126.5,35.6],[126.5,35.7],[126.6,35.7],[126.7,35.8],[126.8,35.9],[126.7,35.9],[126.6,35.9],[126.7,36],[126.6,36.1],[126.5,36.2],[126.6,36.2],[126.5,36.3],[126.6,36.4],[126.5,36.5],[126.5,36.6],[126.5,36.7],[126.4,36.7],[126.2,36.7],[126.2,36.8],[126.2,36.9],[126.4,37],[126.5,37],[126.6,37],[126.7,37],[126.8,36.9],[126.8,36.8],[126.9,36.8],[126.9,36.9],[127,36.9],[127,37],[126.9,37],[126.8,37.1],[126.8,37.2],[126.7,37.2],[126.8,37.3],[126.7,37.4],[126.7,37.6],[126.6,37.6],[126.6,37.7],[126.6,37.8]],[[128.7,34.8],[128.6,34.7],[128.5,34.8],[128.5,34.9],[128.6,34.9],[128.7,35],[128.7,34.8]],[[128.1,34.8],[128.1,34.7],[128,34.7],[127.9,34.8],[127.9,34.7],[127.8,34.8],[127.8,34.9],[127.9,34.9],[128,34.9],[128.1,34.8]],[[126.2,34.4],[126.1,34.4],[126.2,34.5],[126.2,34.6],[126.3,34.5],[126.4,34.5],[126.3,34.4],[126.2,34.4]],[[126.5,37.7],[126.5,37.6],[126.4,37.6],[126.4,37.8],[126.5,37.8],[126.5,37.7]],[[126.4,36.5],[126.4,36.4],[126.3,36.5],[126.3,36.6],[126.4,36.6],[126.4,36.5]],[[126.2,34.7],[126.1,34.7],[126.1,34.8],[126,34.9],[126.1,34.9],[126.2,34.8],[126.2,34.7]],[[126.3,33.2],[126.2,33.2],[126.2,33.3],[126.2,33.4],[126.3,33.5],[126.7,33.5],[126.8,33.6],[126.9,33.5],[126.9,33.4],[126.9,33.3],[126.7,33.3],[126.6,33.2],[126.3,33.2]]]};
+  const c=$('#globe'),x=c.getContext('2d'),R=Math.PI/180;
+  const kr=[127.8,36.3],us=[-98,39],mid=[178,40];
+  let lon=-158,lat=32,S=0,drag=null;
+  // returns [x, y, depth] on a unit globe; depth < 0 is the far side
+  function pt([l,p]){const d=(l-lon)*R,a=p*R,b=lat*R;
+    return [Math.cos(a)*Math.sin(d), Math.cos(b)*Math.sin(a)-Math.sin(b)*Math.cos(a)*Math.cos(d), Math.sin(b)*Math.sin(a)+Math.cos(b)*Math.cos(a)*Math.cos(d)]}
+  const xy=v=>{const k=v[2]<0?1/(Math.hypot(v[0],v[1])||1):1,r=S*.46;return [S/2+v[0]*k*r,S/2-v[1]*k*r]};
+  function line(points){x.beginPath();let on=false;points.forEach(q=>{const v=pt(q);if(v[2]<0){on=false;return}const [a,b]=xy(v);on?x.lineTo(a,b):x.moveTo(a,b);on=true});x.stroke()}
+  function land(rings,color){x.fillStyle=color;rings.forEach(ring=>{const v=ring.map(pt);if(!v.some(q=>q[2]>0))return;x.beginPath();v.forEach((q,i)=>{const [a,b]=xy(q);i?x.lineTo(a,b):x.moveTo(a,b)});x.fill()})}
+  function arc(a,b){const u=q=>[Math.cos(q[1]*R)*Math.cos(q[0]*R),Math.cos(q[1]*R)*Math.sin(q[0]*R),Math.sin(q[1]*R)],A=u(a),B=u(b),o=[];
+    for(let i=0;i<=60;i++){const t=i/60,v=A.map((n,k)=>n*(1-t)+B[k]*t);o.push([Math.atan2(v[1],v[0])/R,Math.atan2(v[2],Math.hypot(v[0],v[1]))/R])}return o}
+  function label(q,text,dy){const v=pt(q);if(v[2]<.15)return;const [a,b]=xy(v);x.fillStyle=text===pick?FILM.accent:'#efe9dd';x.fillText(text,a,b+dy)}
+  const la=[us[0]+(-118.2-us[0])*1.35,us[1]+(34.05-us[1])*1.35];
+  const path=arc(kr,[178,52]).concat(arc([178,52],la).slice(1));
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let clock=0,pick='All',fly=null,seen=false,start=null;
+  // the Middle World: not a place to arrive at, but the crossing itself, two threads braided between shores
+  function strand(phase){return path.map((q,i)=>{const t=i/(path.length-1);return [q[0],q[1]+Math.sin(t*Math.PI*7+phase)*Math.sin(t*Math.PI)*12]})}
+  function bridge(){
+    const on=pick==='Middle World';x.lineCap='round';
+    x.strokeStyle=on?FILM.accent:'rgba(163,163,189,.18)';x.lineWidth=S*.09;line(path);
+    x.shadowBlur=on?16:8;x.lineWidth=on?5:3.5;
+    [[on?FILM.accent:'#fff2c4',0],[on?FILM.accent:'#a3a3bd',Math.PI]].forEach(([col,ph])=>{x.strokeStyle=x.shadowColor=col;line(strand(ph+clock))});
+    // sparks cross in both directions
+    x.fillStyle=x.shadowColor='#fff';
+    for(let k=0;k<6;k++){const t=(k/6+clock*.025)%1,q=path[Math.round((k%2?1-t:t)*(path.length-1))],v=pt(q);
+      if(v[2]<0)continue;const [a,b]=xy(v);x.beginPath();x.arc(a,b,3.5,0,7);x.fill()}
+    x.shadowBlur=0;
+    const v=pt(la);if(v[2]>0){const [a,b]=xy(v);x.fillStyle='#fff';x.strokeStyle='#12132a';x.lineWidth=2;x.beginPath();x.arc(a,b,4.5,0,7);x.fill();x.stroke()}
+  }
+  // a tap on a place opens its pictures
+  function hit(e){const r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+    const near=(q,d)=>{const v=pt(q);if(v[2]<0)return false;const [a,b]=xy(v);return Math.hypot(a-mx,b-my)<S*d};
+    return near(us,.14)?'America':near(kr,.11)?'Korea':path.some(q=>near(q,.08))?'Middle World':null}
+  const button=t=>[...$('#filters').children].find(b=>b.textContent===t);
+  // choosing a filter (or a place) turns the globe to it
+  $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick=b.textContent;
+    fly={America:[-98,35],Korea:[128,32],'Middle World':[178,42],All:[-158,32]}[pick]||null;
+    if(still&&fly){[lon,lat]=fly;fly=null}draw()});
+  function tick(){
+    if(fly){const d=((fly[0]-lon+540)%360)-180;lon=(lon+d*.08+540)%360-180;lat+=(fly[1]-lat)*.08;
+      if(Math.abs(d)<.3&&Math.abs(fly[1]-lat)<.3)fly=null}
+    if(!still)clock+=.025;
+    if(seen){if(!still)draw();requestAnimationFrame(tick)}
+  }
+  new IntersectionObserver(es=>{const was=seen;seen=es[0].isIntersecting;if(seen&&!was)tick()}).observe(c);
+  function draw(){
+    const r=S*.46;x.clearRect(0,0,S,S);
+    const g=x.createRadialGradient(S*.38,S*.34,r*.1,S/2,S/2,r);g.addColorStop(0,'#34366a');g.addColorStop(1,'#10112a');
+    x.fillStyle=g;x.beginPath();x.arc(S/2,S/2,r,0,7);x.fill();x.strokeStyle='#5a5d92';x.lineWidth=1;x.stroke();
+    x.strokeStyle='rgba(163,163,189,.18)';
+    for(let l=-180;l<180;l+=30)line(Array.from({length:81},(_,i)=>[l,i*2-80]));
+    for(let p=-60;p<=60;p+=30)line(Array.from({length:181},(_,i)=>[i*2-180,p]));
+    // enlarge the two countries around their own centres so they read on a small globe
+    const grow=(rings,o,k)=>rings.map(ring=>Math.abs(ring[0][0]-o[0])<40&&ring[0][1]<52?ring.map(q=>[o[0]+(q[0]-o[0])*k,o[1]+(q[1]-o[1])*k]):ring);
+    land(grow(LAND.us,us,1.35),pick==='America'?FILM.accent:'#efe9dd');land(grow(LAND.kr,kr,4),pick==='Korea'?FILM.accent:'#efe9dd');
+    bridge();
+    x.font='800 '+Math.max(14,S*.048)+"px 'Syne',sans-serif";x.textAlign='center';x.shadowColor='#000';x.shadowBlur=6;
+    label(kr,'Korea',-S*.1);label(us,'America',S*.14);label(mid,'Middle World',S*.15);x.shadowBlur=0;
+  }
+  function size(){S=c.clientWidth;const k=devicePixelRatio||1;c.width=c.height=S*k;x.setTransform(k,0,0,k,0,0);draw()}
+  function turn(dx,dy){lon=(lon+dx+540)%360-180;lat=Math.max(-75,Math.min(75,lat+dy));draw()}
+  c.addEventListener('pointerdown',e=>{fly=null;drag=start=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)});
+  c.addEventListener('pointermove',e=>{if(!drag){c.style.cursor=hit(e)?'pointer':'';return}turn((drag[0]-e.clientX)*.35,(e.clientY-drag[1])*.35);drag=[e.clientX,e.clientY]});
+  c.addEventListener('pointerup',e=>{const t=start&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<6&&hit(e);drag=start=null;if(t&&button(t))button(t).click()});
+  c.addEventListener('pointercancel',()=>drag=start=null);
+  c.addEventListener('keydown',e=>{const k={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,10],ArrowDown:[0,-10]}[e.key];if(k){e.preventDefault();turn(...k)}});
+  addEventListener('resize',size);size();document.fonts&&document.fonts.ready.then(draw);
+})();
+
+/* lightbox */
+const lb=$('#lb'); let cur_i=0;
+const visible=()=>[...strip.querySelectorAll('.frame:not(.hide)')].map(f=>+f.dataset.i);
+function show(i){
+  cur_i=i; const im=imgs[i], body=$('#lbBody'); body.innerHTML='';
+  const f=strip.children[i];
+  if(f.dataset.missing){const d=document.createElement('div');d.className='ph';d.style.cssText=ph(i);d.textContent=num(i);body.append(d)}
+  else{const m=new Image();m.src='images/'+im.file;m.alt=im.caption||'';body.append(m)}
+  $('#lbCap').textContent=`${num(i)}${im.caption?'  —  '+im.caption:''}`;
+  lb.classList.add('open'); $('#lbX').focus();
+}
+function step(d){const v=visible(); show(v[(v.indexOf(cur_i)+d+v.length)%v.length])}
+strip.addEventListener('click',e=>{const f=e.target.closest('.frame'); if(f&&dist<=5)show(+f.dataset.i)});
+strip.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('frame')){e.preventDefault();show(+e.target.dataset.i)}});
+$('#lbX').onclick=()=>lb.classList.remove('open'); $('#lbP').onclick=()=>step(-1); $('#lbN').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+let tx=0; lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX); lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+/* trailer */
+const vid=$('#vid');
+if(!FILM.trailerYouTubeId){const b=$('#playBtn');b.disabled=true;b.style.opacity='.6';b.style.cursor='default';b.innerHTML='Trailer coming soon'}
+$('#playBtn').onclick=()=>{if(!FILM.trailerYouTubeId)return;$('#vidBody').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${FILM.trailerYouTubeId}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Trailer"></iframe>`;vid.classList.add('open')};
+$('#vidX').onclick=()=>{vid.classList.remove('open');$('#vidBody').innerHTML=''};
+
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){lb.classList.remove('open');$('#vidX').click()}
+  if(lb.classList.contains('open')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+});
+
+/* countdown */
+const target=new Date(FILM.releaseDate).getTime(), cd=$('#count');
+function tick(){
+  const d=target-Date.now();
+  if(isNaN(target)||d<=0){$('#relTitle').textContent=isNaN(target)?FILM.releaseLabel:'Now showing';cd.style.display='none';$('#urgent').style.display='none';return}
+  $('#relTitle').textContent=FILM.releaseLabel;
+  const v=[['days',Math.floor(d/864e5)],['hours',Math.floor(d/36e5)%24],['min',Math.floor(d/6e4)%60],['sec',Math.floor(d/1e3)%60]];
+  cd.innerHTML=v.map(x=>`<div>${pad(x[1])}<small>${x[0]}</small></div>`).join('');
+}
+tick(); setInterval(tick,1000);
+$('#cEmail').textContent=FILM.contactEmail; $('#cEmail').href='mailto:'+FILM.contactEmail;
+if(FILM.contactPhone){$('#cPhone').textContent=FILM.contactPhone;$('#cPhone').href='tel:'+FILM.contactPhone.replace(/[^+\d]/g,'')}else{$('#phoneRow').style.display='none'}
+$('#notify').href=`mailto:${FILM.contactEmail}?subject=${encodeURIComponent('Release news: '+FILM.title)}`;
+</script>
+</body>
+</html>
