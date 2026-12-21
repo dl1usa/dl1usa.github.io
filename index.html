@@ -21,9 +21,10 @@ a{color:var(--ember)}
 :focus-visible{outline:2px solid var(--ember);outline-offset:3px}
 
 /* ---------- The door: the picture you walk through ---------- */
-#gate{position:fixed;inset:0;z-index:10;background:var(--ink);overflow:hidden}
+#gate{position:relative;height:100svh;background:var(--ink);overflow:hidden}
+#gate.entering{position:fixed;inset:0;z-index:10;height:auto}
+#gate.fading{opacity:0;transition:opacity 1.1s ease-in}
 #gate[hidden]{display:none}
-#gate.entering{opacity:0;transition:opacity 1.1s ease-in 1.4s}
 .door{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;display:block}
 .door img{width:100%;height:100%;object-fit:cover;display:block;
   transform-origin:var(--ox,50%) var(--oy,50%);
