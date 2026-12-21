@@ -1,1 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Bodies Are Bridges</title>
+<meta name="description" content="Official site for Our Bodies Are Bridges, a film by David Lee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Syne:wght@600;800&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#12132a; --ink2:#1a1b3a; --bone:#efe9dd; --dim:#a3a3bd; --accent:#ff6f91;
+  --display:'Syne',Impact,sans-serif; --title:'Cormorant Garamond','Garamond',Georgia,serif; --body:'Newsreader',Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:400 1.15rem/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
 
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,3%)}80%{transform:translate(3%,1%)}100%{transform:translate(0,0)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:1rem clamp(1rem,4vw,3rem);
+  mix-blend-mode:difference;color:#fff;font:600 .85rem var(--display);letter-spacing:.04em}
+nav div{display:flex;gap:1.5rem}
+nav a{text-decoration:none}
+
+/* hero: a torch reveals the lookbook in the dark */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;cursor:none;--x:50%;--y:50%}
+.hero .bg,.hero .bg-lit{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero .bg{filter:brightness(.18) saturate(.5)}
+.hero .bg-lit{-webkit-mask-image:radial-gradient(circle 220px at var(--x) var(--y),#000 0,transparent 100%);mask-image:radial-gradient(circle 220px at var(--x) var(--y),#000 0,transparent 100%)}
+.hero h1{position:relative;font:italic 600 clamp(3.2rem,12.5vw,11.5rem)/.95 var(--title);text-align:center;letter-spacing:-.01em;mix-blend-mode:difference;color:#fff;padding:0 1rem;pointer-events:none}
+.hero .tag{position:absolute;bottom:2.2rem;left:0;right:0;text-align:center;font-style:italic;color:var(--bone);padding:0 1rem}
+.hero .hint{position:absolute;top:5rem;right:clamp(1rem,4vw,3rem);font:600 .75rem var(--display);color:var(--dim)}
+.cursor{position:fixed;width:14px;height:14px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s}
+.cursor.big{width:56px;height:56px;background:rgba(255,111,145,.15)}
+@media (hover:none){.hero{cursor:auto}.cursor{display:none}.hero .hint{display:none}}
+
+section{padding:clamp(4rem,10vw,9rem) clamp(1rem,5vw,4rem)}
+h2{font:800 clamp(2rem,6vw,4.5rem)/1 var(--display);letter-spacing:-.02em;margin-bottom:2rem}
+.wrap{max-width:1100px;margin:0 auto}
+
+/* synopsis */
+.syn{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.syn p{max-width:60ch;margin-bottom:1.2rem}
+.syn .logline{font-size:clamp(1.5rem,3vw,2.3rem);line-height:1.25;font-style:italic}
+.facts{border-top:1px solid var(--dim);font-size:1rem}
+.facts div{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-bottom:1px solid #2f3156}
+.facts span:first-child{color:var(--dim)}
+@media(max-width:800px){.syn{grid-template-columns:1fr}}
+
+/* lookbook contact sheet */
+#lookbook{background:var(--ink2);padding-left:0;padding-right:0}
+#lookbook .head{padding:0 clamp(1rem,5vw,4rem);display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem}
+.filters{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.filters button{font:600 .85rem var(--display);background:none;color:var(--bone);border:1px solid var(--dim);padding:.45rem 1rem;border-radius:99px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.strip{display:flex;gap:1rem;overflow-x:auto;padding:1.5rem clamp(1rem,5vw,4rem) 2.5rem;cursor:grab;scrollbar-color:var(--accent) transparent;user-select:none}
+.strip.drag{cursor:grabbing}
+.frame{flex:0 0 auto;height:min(60vh,520px);aspect-ratio:var(--ar,4/5);position:relative;background:#000;border:6px solid #000;outline:1px solid #2f3156;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;filter:grayscale(.85) brightness(.8)}
+.strip:hover .frame{filter:grayscale(1) brightness(.5)}
+.strip .frame:hover{filter:none;transform:translateY(-10px) rotate(-.6deg);z-index:2}
+.frame img{width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.frame .no{position:absolute;left:.5rem;bottom:.4rem;font:600 .75rem var(--display);color:var(--accent);text-shadow:0 1px 3px #000}
+.frame.ph{display:grid;place-items:center;background:linear-gradient(135deg,var(--c1),var(--c2));font:800 3rem var(--display);color:rgba(255,255,255,.35)}
+.frame.hide{display:none}
+.bar{margin:0 clamp(1rem,5vw,4rem);height:3px;background:#2f3156}
+.bar i{display:block;height:100%;width:0;background:var(--accent)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(8,9,24,.96);z-index:70;display:none;place-items:center;padding:3rem 1rem}
+.lb.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.lb img{max-height:82vh;max-width:92vw;object-fit:contain;animation:pop .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.96);opacity:.4}}
+.lb .ph{width:min(70vw,560px);aspect-ratio:4/5;display:grid;place-items:center;font:800 5rem var(--display);background:linear-gradient(135deg,var(--c1),var(--c2))}
+.lb button{position:absolute;background:none;border:0;color:var(--bone);font:600 1rem var(--display);cursor:pointer;padding:1rem}
+.lb .x{top:.5rem;right:.5rem}.lb .pv{left:.5rem;top:50%}.lb .nx{right:.5rem;top:50%}
+.lb .cap{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:var(--dim);font-size:1rem}
+
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem}
+.cast div{border-top:3px solid var(--accent);padding-top:.8rem}
+.cast b{display:block;font:800 1.5rem/1.1 var(--display)}
+.cast span{color:var(--dim);font-size:1rem}
+
+/* trailer */
+#trailer{text-align:center;background:var(--ink2)}
+.play{display:inline-flex;align-items:center;gap:1rem;font:800 1.2rem var(--display);background:var(--accent);color:var(--ink);border:0;padding:1.2rem 2.2rem;border-radius:99px;cursor:pointer;transition:transform .2s}
+.play:hover{transform:scale(1.05)}
+.vid{position:fixed;inset:0;z-index:70;background:rgba(8,9,24,.97);display:none;place-items:center;padding:1rem}
+.vid.open{display:grid}
+.vid iframe{width:min(94vw,1100px);aspect-ratio:16/9;border:0}
+.vid button{position:absolute;top:.5rem;right:.5rem;background:none;border:0;color:var(--bone);font:600 1rem var(--display);padding:1rem;cursor:pointer}
+
+/* countdown */
+.count{display:flex;flex-wrap:wrap;align-items:flex-start;margin:1.5rem 0 3rem}
+.count div{position:relative;font:600 clamp(3rem,10vw,7.5rem)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--bone);padding-right:clamp(1.8rem,5vw,4rem)}
+.count div::after{content:":";position:absolute;right:clamp(.4rem,1.6vw,1.2rem);top:0;color:var(--accent);-webkit-text-stroke:0}
+.count div:last-child{padding-right:0;color:var(--accent)}
+.urgent{font:600 1rem var(--display);letter-spacing:.14em;color:var(--accent);margin-top:1.5rem}
+.count div:last-child::after{content:none}
+.count small{display:block;margin-top:1rem;font:400 clamp(.75rem,1.4vw,.9rem)/1 var(--display);letter-spacing:.16em;color:var(--dim);-webkit-text-stroke:0}
+.btn{display:inline-block;font:800 1rem var(--display);border:2px solid var(--accent);padding:.9rem 1.8rem;border-radius:99px;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--ink)}
+footer{padding:2rem;text-align:center;color:var(--dim);font-size:.95rem}
+
+@media (prefers-reduced-motion:reduce){body::after{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<nav><a href="#top">YOUR FILM TITLE</a><div><a href="#story">Story</a><a href="#lookbook">Lookbook</a><a href="#cast">Cast</a><a href="#trailer">Trailer</a><a href="#release">Release</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="bg"></div><div class="bg-lit"></div>
+  <h1 id="title">Our Bodies Are Bridges</h1>
+  <p class="hint">Find the light in the Middle World</p>
+  <p class="tag" id="tagline">Between two worlds, there is a door only they can open.</p>
+</header>
+
+<section id="story"><div class="wrap syn">
+  <div>
+    <p class="logline" id="logline">One sentence that tells the audience who, what, and what’s at stake.</p>
+    <p id="synopsis">Replace this with a short synopsis: the world, the main character, the turn that sets the story moving. Two or three short paragraphs is plenty. Leave the ending out.</p>
+  </div>
+  <div class="facts" id="facts"></div>
+</div></section>
+
+<section id="lookbook">
+  <div class="head"><div><h2>Lookbook</h2></div><p style="color:var(--dim);margin-bottom:2rem">Drag to scroll. Click any frame to open it.</p></div>
+  <div class="filters" id="filters" style="padding:0 clamp(1rem,5vw,4rem)"></div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Lookbook images"></div>
+  <div class="bar"><i id="prog"></i></div>
+</section>
+
+<section id="cast"><div class="wrap"><h2>Cast and crew</h2><div class="cast" id="cast-list"></div></div></section>
+
+<section id="trailer"><div class="wrap"><h2>Watch the trailer</h2><button class="play" id="playBtn">&#9654; Play trailer</button></div></section>
+
+<section id="release"><div class="wrap">
+  <h2 id="relTitle">In cinemas soon</h2>
+  <p class="urgent" id="urgent">The countdown has begun:</p>
+  <div class="count" id="count"></div>
+  <a class="btn" id="notify" href="#">Get release news</a>
+</div></section>
+
+<section id="contact" style="background:var(--ink2)"><div class="wrap">
+  <h2>Contact</h2>
+  <p style="max-width:50ch;color:var(--dim)">For press, festivals, screenings and collaborations contact:</p>
+  <div class="facts" style="max-width:520px;margin-top:1.5rem">
+    <div><span>Email</span><a id="cEmail" href="#"></a></div>
+    <div id="phoneRow"><span>Telephone</span><a id="cPhone" href="#"></a></div>
+  </div>
+</div></section>
+
+<footer id="foot"></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button class="x" id="lbX">Close</button><button class="pv" id="lbP" aria-label="Previous">&larr;</button><button class="nx" id="lbN" aria-label="Next">&rarr;</button>
+  <div id="lbBody"></div><p class="cap" id="lbCap"></p>
+</div>
+<div class="vid" id="vid" role="dialog" aria-modal="true" aria-label="Trailer"><button id="vidX">Close</button><div id="vidBody"></div></div>
+
+<script>
+/* ============ EDIT EVERYTHING HERE ============ */
+const FILM = {
+  title: "Our Bodies Are Bridges",
+  tagline: "Between two worlds, there is a door only they can open.",   // suggested: replace with your own
+  logline: "In the “Middle World” between Korean heritage and American identity, a man’s act of honor toward a global superstar triggers a metaphysical journey through his imagined past to find a future that belongs to them both.",
+  synopsis: ["K-pop meets Roman Holiday: a story of a global superstar and an ordinary man who find each other in the space between two cultures."],
+  facts: [["Director","David Lee"],["Writer","David Lee"],["Genre","Drama/Romance"],["Runtime","140 minutes"],["Language","English, Korean"]],
+  releaseDate: "2027-09-09T00:00:00",                              // e.g. "2027-03-14T19:00:00" to turn on the countdown
+  releaseLabel: "Coming 9.9.2027",
+  contactEmail: "sky8112026@gmail.com",             // shown in the Contact section; also used by "Get release news"
+  contactPhone: "+1 (909) 276-0129",           // leave "" to hide the telephone line
+  trailerYouTubeId: "",                        // e.g. "dQw4w9WgXcQ"; leave blank to hide the trailer section
+  accent: "#ff6f91",
+  cast: [["David Lee","Director, writer, and actor"],["Actor Name","as Ari"],["Name","Cinematography"]],
+  /* Put your images in an "images" folder next to index.html and list them here.
+     tag is optional and creates filter buttons. Rename the tags to match your lookbook. */
+  images: [
+    {file:"01.png", tag:"Middle World", caption:"Caption for image 1"},
+    {file:"02.png", tag:"Seoul",        caption:"Caption for image 2"},
+    {file:"03.png", tag:"America",      caption:"Caption for image 3"},
+    {file:"04.png", tag:"Middle World", caption:"Caption for image 4"},
+    {file:"05.png", tag:"Seoul",        caption:"Caption for image 5"},
+    {file:"06.png", tag:"America",      caption:"Caption for image 6"}
+  ],
+  heroImage: "images/01.png"                   // the image revealed by the torch
+};
+/* ============================================== */
+
+const $=s=>document.querySelector(s), pad=n=>String(n).padStart(2,'0');
+document.documentElement.style.setProperty('--accent',FILM.accent);
+document.title=FILM.title; $('#title').textContent=FILM.title; $('#tagline').textContent=FILM.tagline;
+$('#logline').textContent=FILM.logline;
+$('#synopsis').outerHTML=FILM.synopsis.map(p=>`<p>${p}</p>`).join('');
+$('#facts').innerHTML=FILM.facts.map(f=>`<div><span>${f[0]}</span><span>${f[1]}</span></div>`).join('');
+$('#cast-list').innerHTML=FILM.cast.map(c=>`<div><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');
+$('#foot').textContent=`© ${new Date().getFullYear()} ${FILM.title}. All rights reserved.`;
+$('nav a').textContent=FILM.title.toUpperCase();
+
+/* hero torch */
+const hero=$('.hero'), cur=$('#cursor');
+['.bg','.bg-lit'].forEach(s=>$(s).style.backgroundImage=`url("${FILM.heroImage}"), linear-gradient(135deg,#3b2f6b,#12132a)`);
+function torch(x,y){hero.style.setProperty('--x',x+'px');hero.style.setProperty('--y',y+'px')}
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  const r=hero.getBoundingClientRect(); if(e.clientY>=r.top&&e.clientY<=r.bottom) torch(e.clientX,e.clientY-r.top)});
+document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.frame')));
+// idle drift (also covers touch screens)
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let t=0,moved=false; hero.addEventListener('pointermove',()=>moved=true);
+  (function drift(){ if(!moved){t+=.012;torch(innerWidth*(.5+.3*Math.sin(t)),innerHeight*(.5+.22*Math.sin(t*1.7)))} requestAnimationFrame(drift)})();
+}
+
+/* lookbook */
+const strip=$('#strip'), imgs=FILM.images;
+const hues=[200,28,160,340,50,260,180,10];
+function ph(i){const h=hues[i%hues.length];return `--c1:hsl(${h},35%,28%);--c2:hsl(${h+30},40%,14%)`}
+imgs.forEach((im,i)=>{
+  const f=document.createElement('div'); f.className='frame'; f.dataset.i=i; f.dataset.tag=im.tag||''; f.tabIndex=0;
+  f.setAttribute('role','button'); f.setAttribute('aria-label',im.caption||('Image '+(i+1)));
+  const img=new Image(); img.src='images/'+im.file; img.alt=im.caption||''; img.loading='lazy'; img.draggable=false;
+  img.onload=()=>{f.style.setProperty('--ar',img.naturalWidth/img.naturalHeight)};
+  img.onerror=()=>{f.classList.add('ph');f.style.cssText+=ph(i);f.textContent=pad(i+1);img.remove();f.dataset.missing=1};
+  f.append(img); const n=document.createElement('span'); n.className='no'; n.textContent=pad(i+1); f.append(n);
+  strip.append(f);
+});
+// filters
+const tags=[...new Set(imgs.map(i=>i.tag).filter(Boolean))];
+if(tags.length){
+  const fl=$('#filters');
+  ['All',...tags].forEach((t,k)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k==0);
+    b.onclick=()=>{fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));
+      strip.querySelectorAll('.frame').forEach(f=>f.classList.toggle('hide',k>0&&f.dataset.tag!==t));strip.scrollLeft=0;prog()};fl.append(b)});
+}
+// drag to scroll + progress
+let down=false,sx=0,sl=0,dist=0;
+strip.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=strip.scrollLeft;dist=0});
+addEventListener('pointerup',()=>{down=false;strip.classList.remove('drag')});
+strip.addEventListener('pointermove',e=>{if(!down)return;dist=Math.abs(e.clientX-sx);if(dist>5)strip.classList.add('drag');strip.scrollLeft=sl-(e.clientX-sx)});
+function prog(){const m=strip.scrollWidth-strip.clientWidth;$('#prog').style.width=(m>0?strip.scrollLeft/m*100:100)+'%'}
+strip.addEventListener('scroll',prog); addEventListener('resize',prog); prog();
+// wheel scrolls strip sideways only when the user holds shift (keeps page scroll natural)
+
+/* lightbox */
+const lb=$('#lb'); let cur_i=0;
+const visible=()=>[...strip.querySelectorAll('.frame:not(.hide)')].map(f=>+f.dataset.i);
+function show(i){
+  cur_i=i; const im=imgs[i], body=$('#lbBody'); body.innerHTML='';
+  const f=strip.children[i];
+  if(f.dataset.missing){const d=document.createElement('div');d.className='ph';d.style.cssText=ph(i);d.textContent=pad(i+1);body.append(d)}
+  else{const m=new Image();m.src='images/'+im.file;m.alt=im.caption||'';body.append(m)}
+  $('#lbCap').textContent=`${pad(i+1)} / ${pad(imgs.length)}${im.caption?'  —  '+im.caption:''}`;
+  lb.classList.add('open'); $('#lbX').focus();
+}
+function step(d){const v=visible(); show(v[(v.indexOf(cur_i)+d+v.length)%v.length])}
+strip.addEventListener('click',e=>{const f=e.target.closest('.frame'); if(f&&dist<=5)show(+f.dataset.i)});
+strip.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('frame')){e.preventDefault();show(+e.target.dataset.i)}});
+$('#lbX').onclick=()=>lb.classList.remove('open'); $('#lbP').onclick=()=>step(-1); $('#lbN').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+let tx=0; lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX); lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)step(d<0?1:-1)});
+
+/* trailer */
+const vid=$('#vid');
+if(!FILM.trailerYouTubeId) $('#trailer').style.display='none';
+$('#playBtn').onclick=()=>{$('#vidBody').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${FILM.trailerYouTubeId}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen title="Trailer"></iframe>`;vid.classList.add('open')};
+$('#vidX').onclick=()=>{vid.classList.remove('open');$('#vidBody').innerHTML=''};
+
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){lb.classList.remove('open');$('#vidX').click()}
+  if(lb.classList.contains('open')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+});
+
+/* countdown */
+const target=new Date(FILM.releaseDate).getTime(), cd=$('#count');
+function tick(){
+  const d=target-Date.now();
+  if(isNaN(target)||d<=0){$('#relTitle').textContent=isNaN(target)?FILM.releaseLabel:'Now showing';cd.style.display='none';$('#urgent').style.display='none';return}
+  $('#relTitle').textContent=FILM.releaseLabel;
+  const v=[['days',Math.floor(d/864e5)],['hours',Math.floor(d/36e5)%24],['min',Math.floor(d/6e4)%60],['sec',Math.floor(d/1e3)%60]];
+  cd.innerHTML=v.map(x=>`<div>${pad(x[1])}<small>${x[0]}</small></div>`).join('');
+}
+tick(); setInterval(tick,1000);
+$('#cEmail').textContent=FILM.contactEmail; $('#cEmail').href='mailto:'+FILM.contactEmail;
+if(FILM.contactPhone){$('#cPhone').textContent=FILM.contactPhone;$('#cPhone').href='tel:'+FILM.contactPhone.replace(/[^+\d]/g,'')}else{$('#phoneRow').style.display='none'}
+$('#notify').href=`mailto:${FILM.contactEmail}?subject=${encodeURIComponent('Release news: '+FILM.title)}`;
+</script>
+</body>
+</html>
